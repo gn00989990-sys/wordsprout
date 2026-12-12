@@ -5,11 +5,13 @@
 #        Name:      Wordsprout   (must match `app_store_connect:` below)
 #        Upload the .p8 file.
 #   2. App > Environment variables > create a group named
-#        wordsprout_signing  containing a SECURE variable
-#        CERTIFICATE_PRIVATE_KEY = full contents of an RSA private key
-#        (including the -----BEGIN/END----- lines). Generate it with:
-#          ssh-keygen -t rsa -b 2048 -m PEM -f ~/Desktop/codemagic_key -q -N ""
-#        then paste the contents of ~/Desktop/codemagic_key (NOT .pub).
+#        wordsprout_signing  containing a SECRET variable
+#        CERTIFICATE_PRIVATE_KEY_B64 = base64 of the RSA private key file.
+#        Generate the key (PowerShell):
+#          ssh-keygen -t rsa -b 2048 -m PEM -f $env:USERPROFILE\Desktop\codemagic_key -q -N '""'
+#        Copy it as base64 (PowerShell):
+#          [Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:USERPROFILE\Desktop\codemagic_key")) | clip
+#        Then paste into the variable value (NOT the .pub file).
 #
 # The bundle id must match the one in the Xcode project and the
 # App Store Connect app record.
@@ -41,10 +43,15 @@ workflows:
 
       - name: Fetch signing files
         script: |
+          echo "$CERTIFICATE_PRIVATE_KEY_B64" | base64 --decode | tr -d '\r' > /tmp/certificate_key.pem
+          chmod 600 /tmp/certificate_key.pem
+          head -1 /tmp/certificate_key.pem
+          openssl rsa -in /tmp/certificate_key.pem -check -noout
+          unset CERTIFICATE_PRIVATE_KEY
           app-store-connect fetch-signing-files "$BUNDLE_ID" \
             --platform IOS \
             --type IOS_APP_STORE \
-            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY \
+            --certificate-key=@file:/tmp/certificate_key.pem \
             --create
 
       - name: Add certificates to keychain
@@ -53,8 +60,6 @@ workflows:
       - name: Apply provisioning profiles to project
         script: xcode-project use-profiles
 
-      # Build number is passed at archive time, so this works even if the
-      # project has no Info.plist file (Xcode-generated plist).
       - name: Build .ipa
         script: |
           xcode-project build-ipa \
