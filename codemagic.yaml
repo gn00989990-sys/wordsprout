@@ -31,7 +31,7 @@ workflows:
       vars:
         XCODE_PROJECT: "WordSprout.xcodeproj"
         XCODE_SCHEME: "WordSprout"
-        BUNDLE_ID: "com.wordsprout.app"
+        BUNDLE_ID: "com.wordsprout.bwapp"
       xcode: latest
       cocoapods: default
     triggering:
