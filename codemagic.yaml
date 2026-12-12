@@ -5,9 +5,9 @@
 #
 # One-time setup in Codemagic:
 #   Teams > Personal Account (or your team) > Integrations > Developer Portal > Connect
-#   Name:      Kid Learning        (must match `app_store_connect:` below)
+#   Name:      Wordsprout        (must match `app_store_connect:` below)
 #   Issuer ID: 2ee56de1-89f2-47c7-819c-c0d9c7f299e8
-#   Key ID:    BVR4F7734C
+#   Key ID:    NH69AH2FQ6
 #   Upload the .p8 file for that key.
 #
 # No other secrets are needed. Codemagic creates the distribution
@@ -24,7 +24,7 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: Kid Learning
+      app_store_connect: Wordsprout
     environment:
       ios_signing:
         distribution_type: app_store
