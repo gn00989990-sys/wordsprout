@@ -1,22 +1,20 @@
 # WordSprout — Codemagic build for TestFlight
 #
-# Builds the WordSprout iOS app, produces a signed .ipa and uploads it
-# to TestFlight.
-#
 # One-time setup in Codemagic:
-#   Teams > Personal Account (or your team) > Integrations > Developer Portal > Connect
-#   Name:      Wordsprout        (must match `app_store_connect:` below)
-#   Issuer ID: 2ee56de1-89f2-47c7-819c-c0d9c7f299e8
-#   Key ID:    NH69AH2FQ6
-#   Upload the .p8 file for that key.
+#   1. Teams > Integrations > Developer Portal > Connect
+#        Name:      Wordsprout   (must match `app_store_connect:` below)
+#        Issuer ID: 2ee56de1-89f2-47c7-819c-c0d9c7f299e8
+#        Key ID:    NH69AH2FQ6
+#        Upload the .p8 file.
+#   2. App > Environment variables > create a group named
+#        wordsprout_signing  containing a SECURE variable
+#        CERTIFICATE_PRIVATE_KEY = full contents of an RSA private key
+#        (including the -----BEGIN/END----- lines). Generate it with:
+#          ssh-keygen -t rsa -b 2048 -m PEM -f ~/Desktop/codemagic_key -q -N ""
+#        then paste the contents of ~/Desktop/codemagic_key (NOT .pub).
 #
-# No other secrets are needed. Codemagic creates the distribution
-# certificate and provisioning profile for you.
-#
-# The bundle id below must match, exactly:
-#   1. the Bundle ID registered in Apple Developer > Identifiers
-#   2. the Bundle ID chosen in the App Store Connect app record
-#   3. PRODUCT_BUNDLE_IDENTIFIER in the Xcode project
+# The bundle id must match the one in the Xcode project and the
+# App Store Connect app record.
 
 workflows:
   ios-testflight:
@@ -26,12 +24,12 @@ workflows:
     integrations:
       app_store_connect: Wordsprout
     environment:
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.wordsprout.bwapp
+      groups:
+        - wordsprout_signing
       vars:
         XCODE_PROJECT: "WordSprout.xcodeproj"
         XCODE_SCHEME: "WordSprout"
+        BUNDLE_ID: "com.wordsprout.bwapp"
       xcode: latest
       cocoapods: default
     triggering:
@@ -43,9 +41,13 @@ workflows:
     scripts:
       - name: Set up code signing
         script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+          keychain add-certificates
           xcode-project use-profiles
       - name: Set build number
-        # TestFlight rejects a second upload with the same build number.
         script: |
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" WordSprout/Info.plist
       - name: Build .ipa
@@ -63,5 +65,4 @@ workflows:
         beta_groups:
           - Testers
         # If the "Testers" group does not exist yet, remove the beta_groups
-        # block for the first build, then add the group in
-        # App Store Connect > TestFlight and re-enable it.
+        # block for the first build, then add it in TestFlight later.
