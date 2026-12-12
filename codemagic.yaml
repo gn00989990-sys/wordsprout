@@ -1,37 +1,37 @@
 # WordSprout — Codemagic build for TestFlight
 #
-# What this does:
-#   Builds the WordSprout iOS app (a thin native wrapper that loads the
-#   bundled WordSprout web app in WordSprout/www/index.html) and produces
-#   a signed .ipa, then uploads it to TestFlight.
+# Builds the WordSprout iOS app, produces a signed .ipa and uploads it
+# to TestFlight.
 #
-# Required secrets — set these in Codemagic (App settings > Environment
-# variables), NEVER commit real values to Git:
-#   APP_STORE_CONNECT_ISSUER_ID      Issuer ID of your App Store Connect API key
-#   APP_STORE_CONNECT_KEY_IDENTIFIER Key ID of your App Store Connect API key
-#   APP_STORE_CONNECT_PRIVATE_KEY    Contents of the .p8 private key file
-#   CERTIFICATE_PRIVATE_KEY          Password you choose for the signing
-#                                    certificate Codemagic creates (any value
-#                                    you will remember; Codemagic encrypts it)
-#   APP_STORE_CONNECT_ISSUER_ID etc. must belong to an Apple Developer
-#   Program account (paid, US$99/year) that owns the bundle id
-#   com.wordsprout.app. The first build creates the App ID and the
-#   distribution certificate + provisioning profile for you.
+# One-time setup in Codemagic:
+#   Teams > Personal Account (or your team) > Integrations > Developer Portal > Connect
+#   Name:      Kid Learning        (must match `app_store_connect:` below)
+#   Issuer ID: 2ee56de1-89f2-47c7-819c-c0d9c7f299e8
+#   Key ID:    BVR4F7734C
+#   Upload the .p8 file for that key.
 #
-# Before the first build, in App Store Connect, create the app record:
-#   App name: WordSprout, Bundle ID: com.wordsprout.app, SKU: wordsprout-1
-# Then add yourself / testers in TestFlight.
+# No other secrets are needed. Codemagic creates the distribution
+# certificate and provisioning profile for you.
+#
+# The bundle id below must match, exactly:
+#   1. the Bundle ID registered in Apple Developer > Identifiers
+#   2. the Bundle ID chosen in the App Store Connect app record
+#   3. PRODUCT_BUNDLE_IDENTIFIER in the Xcode project
 
 workflows:
   ios-testflight:
     name: WordSprout iOS TestFlight
     max_build_duration: 60
     instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Kid Learning
     environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.wordsprout.bwapp
       vars:
         XCODE_PROJECT: "WordSprout.xcodeproj"
         XCODE_SCHEME: "WordSprout"
-        BUNDLE_ID: "com.wordsprout.bwapp"
       xcode: latest
       cocoapods: default
     triggering:
@@ -43,14 +43,9 @@ workflows:
     scripts:
       - name: Set up code signing
         script: |
-          keychain initialize
-          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
-          keychain add-certificates
           xcode-project use-profiles
       - name: Set build number
         # TestFlight rejects a second upload with the same build number.
-        # Codemagic's BUILD_NUMBER increases on every build, so use it as
-        # CFBundleVersion instead of bumping Info.plist by hand each push.
         script: |
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" WordSprout/Info.plist
       - name: Build .ipa
@@ -63,12 +58,10 @@ workflows:
       - /tmp/xcodebuild_logs/*.log
     publishing:
       app_store_connect:
-        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
-        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
-        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        auth: integration
         submit_to_testflight: true
         beta_groups:
           - Testers
         # If the "Testers" group does not exist yet, remove the beta_groups
-        # block above for the first build, then add the group in
+        # block for the first build, then add the group in
         # App Store Connect > TestFlight and re-enable it.
