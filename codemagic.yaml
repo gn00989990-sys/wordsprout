@@ -1,4 +1,4 @@
-# WordSprout — Codemagic build for TestFlight
+# WordSprout - Codemagic build for TestFlight
 #
 # One-time setup in Codemagic:
 #   1. Teams > Integrations > Developer Portal > Connect
@@ -29,7 +29,6 @@ workflows:
         XCODE_SCHEME: "WordSprout"
         BUNDLE_ID: "com.wordsprout.bwapp"
       xcode: latest
-      cocoapods: default
     triggering:
       events:
         - push
@@ -37,26 +36,36 @@ workflows:
         - pattern: main
           include: true
     scripts:
-      - name: Set up code signing
+      - name: Set up keychain
+        script: keychain initialize
+
+      - name: Fetch signing files
         script: |
-          keychain initialize
           app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --platform IOS \
             --type IOS_APP_STORE \
-            --certificate-key @env:CERTIFICATE_PRIVATE_KEY \
+            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY \
             --create
-          keychain add-certificates
-          xcode-project use-profiles
-      - name: Set build number
-        script: |
-          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" WordSprout/Info.plist
+
+      - name: Add certificates to keychain
+        script: keychain add-certificates
+
+      - name: Apply provisioning profiles to project
+        script: xcode-project use-profiles
+
+      # Build number is passed at archive time, so this works even if the
+      # project has no Info.plist file (Xcode-generated plist).
       - name: Build .ipa
         script: |
           xcode-project build-ipa \
             --project "$XCODE_PROJECT" \
-            --scheme "$XCODE_SCHEME"
+            --scheme "$XCODE_SCHEME" \
+            --archive-flags="CURRENT_PROJECT_VERSION=$BUILD_NUMBER"
+
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+
     publishing:
       app_store_connect:
         auth: integration
