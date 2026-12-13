@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fff3c2">
+<link rel="icon" href="data:,">
+<title>WordSprout — Little stories that help you grow</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#fff3c2;--surface:#fffdf4;--text:#21374d;--dim:#6d5f2e;--border:#f0cd55;--accent:#d98e00;--radius:20px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Nunito",ui-rounded,system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+background-image:radial-gradient(circle,rgba(214,160,20,.08) 2.5px,transparent 3.2px),radial-gradient(circle,rgba(255,255,255,.55) 7px,transparent 8px),radial-gradient(circle,rgba(214,160,20,.05) 1.8px,transparent 2.4px);
+background-size:76px 76px,132px 132px,52px 52px;background-position:0 0,38px 52px,18px 10px;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;min-height:2rem}
+button:disabled{opacity:.45;cursor:default}
+img{display:block}
+.font-display{font-family:"Baloo 2","Nunito",ui-rounded,system-ui,sans-serif}
+.wrap{max-width:48rem;margin:0 auto;padding:0 1rem 2.5rem}
+.icon{display:inline-block;vertical-align:-3px;flex-shrink:0}
+.pill{display:inline-flex;align-items:center;gap:.375rem;border-radius:999px;padding:.5rem .875rem;font-weight:800;box-shadow:0 1px 2px rgba(90,70,0,.12);transition:transform .1s}
+.pill:active{transform:scale(.95)}
+.card{background:var(--surface);border-radius:1.5rem;box-shadow:0 1px 3px rgba(90,70,0,.10)}
+/* header */
+.header-card{margin-top:1rem;overflow:hidden;border-radius:28px;border:2px solid var(--border);background:var(--surface);box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.header-card>img{width:100%;height:8rem;object-fit:cover;object-position:center}
+@media(min-width:640px){.header-card>img{height:11rem}}
+.header-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .75rem;padding:.625rem 1rem .875rem}
+.wordmark{font-size:2.25rem;font-weight:700;line-height:1;letter-spacing:-.02em;margin:0}
+.tagline{margin:.25rem 0 0;font-size:.875rem;font-weight:700;color:var(--dim)}
+.header-btns{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.stars-pill{background:var(--bg);font-size:1rem}
+.help-pill{background:var(--bg);font-size:.875rem}
+.parents-pill{background:var(--text);color:var(--bg);font-size:.875rem;font-weight:700;box-shadow:none}
+.total-note{margin:.5rem 0 0;text-align:right;font-size:.75rem;font-weight:700;color:var(--dim)}
+/* banners */
+.banner{display:flex;width:100%;align-items:center;gap:.75rem;border-radius:1.5rem;padding:.875rem 1rem;text-align:left;box-shadow:0 1px 3px rgba(90,70,0,.10);margin-top:.75rem}
+.banner .t{display:block;font-size:1.125rem;font-weight:700;line-height:1.25}
+.banner .s{display:block;font-size:.875rem;font-weight:700;opacity:.88}
+.banner-green{background:#2F7D3B;color:#fff}
+.banner-amber{background:#fbbf24;color:#21374d}
+.garden-journal{position:relative;margin-top:1rem;border-radius:1rem;color:#2F7D3B;box-shadow:0 1px 3px rgba(90,70,0,.12);outline:1px solid #ddc491;
+background-color:#f8eed2;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168' viewBox='0 0 168 168'%3E%3Cg opacity='0.32'%3E%3Cpath d='M34 18c11 2 16 11 13 22C36 38 31 29 34 18z' fill='%237ba23f'/%3E%3Cpath d='M35 38c3-7 7-12 11-16' fill='none' stroke='%235d7d2c' stroke-width='1.6' stroke-linecap='round'/%3E%3Cg fill='%23e8879a'%3E%3Ccircle cx='128' cy='52' r='5'/%3E%3Ccircle cx='138' cy='59' r='5'/%3E%3Ccircle cx='134' cy='70' r='5'/%3E%3Ccircle cx='122' cy='70' r='5'/%3E%3Ccircle cx='118' cy='59' r='5'/%3E%3C/g%3E%3Ccircle cx='128' cy='61' r='3.4' fill='%23f2b234'/%3E%3Cpath d='M96 128c8 1 12 8 10 16-8-1-12-8-10-16z' fill='%238fbf5a'/%3E%3Cpath d='M52 108c7 1 10 7 9 13-7-1-10-7-9-13z' fill='%23a8c686'/%3E%3Ccircle cx='150' cy='126' r='2.2' fill='%23c98f2d'/%3E%3Ccircle cx='18' cy='140' r='2.2' fill='%23c98f2d'/%3E%3Ccircle cx='76' cy='30' r='2' fill='%23c98f2d'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(146,110,40,.025) 0 2px,transparent 2px 5px),repeating-linear-gradient(90deg,rgba(146,110,40,.02) 0 2px,transparent 2px 5px);
+box-shadow:inset 0 0 0 2px rgba(255,253,240,.35),inset 0 0 26px rgba(146,110,40,.16)}
+.garden-journal::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(146,110,40,.45);border-radius:12px;pointer-events:none}
+.garden-journal .tape{position:absolute;top:-.625rem;left:50%;width:6rem;height:1.25rem;transform:translateX(-50%) rotate(-2deg);border-radius:3px;background-color:rgba(247,201,72,.75);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px);box-shadow:0 1px 2px rgba(120,90,20,.25)}
+.garden-journal .inner{display:flex;align-items:center;gap:.75rem;padding:.875rem 1rem}
+.garden-journal p{margin:0;font-size:.875rem;font-weight:800;line-height:1.5}
+/* nav cards */
+.navgrid{margin-top:1rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.navcard{display:flex;flex-direction:column;align-items:center;gap:.375rem;overflow:hidden;border-radius:1.5rem;background:var(--surface);padding:.625rem .5rem .875rem;box-shadow:0 1px 3px rgba(90,70,0,.10);transition:transform .1s}
+.navcard:active{transform:scale(.97)}
+.navcard img{width:74px;height:74px;border-radius:1rem;object-fit:cover}
+.navcard .t{font-size:1rem;font-weight:700;line-height:1.25}
+.navcard .s{font-size:11px;font-weight:700;line-height:1.25;color:var(--dim);text-align:center}
+/* shelf */
+.stage{margin-top:1.5rem}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-radius:1.5rem;padding:.75rem 1rem;background:#FFF3D6}
+.stage-head h2{margin:0;font-size:1.5rem;font-weight:700;line-height:1.2}
+.stage-head p{margin:0;font-size:.875rem;font-weight:700;color:var(--dim)}
+.stage-badge{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;background:var(--surface);padding:.375rem .75rem;font-size:.875rem;font-weight:800;white-space:nowrap}
+.bookgrid{margin-top:.75rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.bookcard{overflow:hidden;border-radius:1.5rem;background:var(--surface);box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.bookbtn{display:block;width:100%;text-align:left;padding:0;transition:transform .1s}
+.bookbtn:active{transform:scale(.98)}
+.cover{position:relative;overflow:hidden;background:#fff}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lockveil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(33,55,77,.45)}
+.lockveil span{display:flex;width:3.5rem;height:3.5rem;align-items:center;justify-content:center;border-radius:999px;background:var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.bookmeta{display:block;padding:.625rem .875rem 0}
+.bookmeta .t{display:block;font-size:1.125rem;font-weight:700;line-height:1.35}
+.bookmeta .s{margin-top:.25rem;display:inline-flex;align-items:center;gap:.25rem;font-size:.75rem;font-weight:700;color:var(--dim)}
+.bookstars{display:flex;align-items:center;padding:.375rem .875rem .875rem}
+.quizgrid{margin-top:.75rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.quizbtn{display:flex;align-items:center;gap:.75rem;border-radius:1.5rem;padding:.875rem 1rem;text-align:left;box-shadow:0 1px 3px rgba(90,70,0,.10);transition:transform .1s}
+.quizbtn:active{transform:scale(.98)}
+.quizbtn .t{display:block;font-size:1.125rem;font-weight:700;line-height:1.25}
+.quizbtn .s{display:block;font-size:.75rem;font-weight:700;opacity:.9}
+.shelf-foot{margin-top:2rem;text-align:center;font-size:.875rem;font-weight:600;color:var(--dim)}
+.stars-row{display:inline-flex;align-items:center;gap:2px}
+/* generic subpage */
+.backhead{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 0 .5rem}
+.backbtn{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;background:var(--surface);padding:.5rem .875rem;font-size:1rem;font-weight:800;box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.backhead h1{margin:0;font-size:1.25rem;font-weight:700;text-align:center}
+.pagebadge{border-radius:999px;padding:.5rem .75rem;font-size:.875rem;font-weight:800;white-space:nowrap}
+/* reader */
+.reader-card{overflow:hidden;border-radius:1.5rem;background:var(--surface);box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.reader-wrap{padding-bottom:1rem;min-height:100dvh}
+.panel{position:relative;overflow:hidden;background:#fff;margin-inline:auto;width:min(100%,calc(40dvh * var(--ar,1.44)))}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel .num{position:absolute;left:.5rem;top:.5rem;display:flex;width:2rem;height:2rem;align-items:center;justify-content:center;border-radius:999px;background:rgba(33,55,77,.8);font-size:1rem;font-weight:700;color:#fff}
+.sentence-box{display:flex;flex-direction:column;align-items:center;padding:.75rem 1rem;text-align:center}
+.sentence{margin:0;font-size:1.875rem;font-weight:700;line-height:1.3}
+@media(min-width:640px){.sentence{font-size:2.25rem}}
+.listen-row{margin-top:.625rem;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:.625rem}
+.bigbtn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.65rem 1.15rem;font-size:1.0625rem;font-weight:800;color:#fff;box-shadow:0 4px 10px rgba(90,70,0,.18);transition:transform .1s;white-space:nowrap}
+.bigbtn:active{transform:scale(.95)}
+.hint{margin:.5rem 0 0;font-size:.8125rem;font-weight:700;color:var(--dim)}
+.pagenums{margin-top:.625rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.375rem}
+.pagenum{display:flex;width:2.25rem;height:2.25rem;align-items:center;justify-content:center;border-radius:999px;font-size:1rem;font-weight:700;box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.dots{margin:.625rem 0 0;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.dot{height:.75rem;border-radius:999px;transition:all .2s}
+.readernav{position:sticky;bottom:max(.5rem,env(safe-area-inset-bottom,0px));z-index:5;display:flex;width:100%;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.75rem}
+.navbtn{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;padding:.75rem 1.25rem;font-size:1.125rem;font-weight:800;box-shadow:0 2px 8px rgba(90,70,0,.18)}
+.finishbtn{background:#fbbf24;color:#21374d;box-shadow:0 4px 10px rgba(90,70,0,.18)}
+.center-page{display:flex;flex-direction:column;align-items:center;padding-top:4rem;text-align:center}
+.center-page h1{margin:1rem 0 0;font-size:2.25rem;font-weight:700}
+.center-page .sub{margin:.5rem 0 0;font-size:1.125rem;font-weight:700;color:var(--dim)}
+.stack-btns{margin-top:2.5rem;display:flex;width:100%;max-width:20rem;flex-direction:column;gap:.75rem}
+.stack-btns button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;padding:.875rem 1.25rem;font-size:1.125rem;font-weight:800}
+/* quiz */
+.quiz-listen{display:flex;flex-direction:column;align-items:center;padding-top:1rem}
+.quiz-listen .round{display:flex;width:7rem;height:7rem;align-items:center;justify-content:center;border-radius:999px;color:#fff;box-shadow:0 8px 18px rgba(90,70,0,.2);transition:transform .1s}
+.quiz-listen .round:active{transform:scale(.95)}
+.quiz-listen p{margin:1rem 0 0;font-size:1.125rem;font-weight:800;color:var(--dim);text-align:center}
+.options{margin:2rem auto 0;display:grid;width:100%;max-width:28rem;grid-template-columns:1fr;gap:.75rem}
+.option{border-radius:1.5rem;background:var(--surface);padding:1.25rem;box-shadow:0 1px 3px rgba(90,70,0,.10);font-size:1.875rem;font-weight:700;letter-spacing:.02em;transition:transform .1s}
+.option:active{transform:scale(.98)}
+.slots{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.slot{display:flex;width:2.75rem;height:3.5rem;align-items:center;justify-content:center;border-radius:1rem;font-size:1.875rem;font-weight:700;box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.tiles{margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.625rem}
+.tile{width:3rem;height:3.5rem;border-radius:1rem;background:var(--surface);font-size:1.875rem;font-weight:700;box-shadow:0 4px 8px rgba(90,70,0,.14);transition:transform .1s}
+.tile:active{transform:scale(.95)}
+.tile:disabled{opacity:.25;box-shadow:none}
+.solved{margin-top:2rem;display:flex;flex-direction:column;align-items:center}
+.solved .check{display:flex;width:5rem;height:5rem;align-items:center;justify-content:center;border-radius:999px;background:#22c55e;color:#fff}
+.solved p{margin:.75rem 0 0;font-size:1.875rem;font-weight:700;color:#16a34a}
+.feedback{text-align:center;font-size:1rem;font-weight:800;color:var(--dim)}
+/* garden */
+.plant-visual{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;border-radius:1.5rem}
+.plant-visual .art{width:100%;padding:.5rem .75rem 0}
+.plant-visual .stage-chip{margin-bottom:.75rem;display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;background:rgba(255,255,255,.8);padding:.25rem .75rem;font-size:.75rem;font-weight:800}
+.chooser-grid{margin-top:1rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+@media(min-width:640px){.chooser-grid{grid-template-columns:repeat(3,1fr)}}
+.plant-choice{border-radius:1.5rem;background:var(--surface);padding:.75rem;text-align:left;box-shadow:0 1px 3px rgba(90,70,0,.10);transition:transform .1s}
+.plant-choice:active{transform:scale(.97)}
+.growth-track{margin-top:.75rem;display:flex;align-items:center;gap:.375rem}
+.growth-track span{display:flex;height:2.25rem;flex:1;align-items:center;justify-content:center;border-radius:999px;font-size:.875rem;font-weight:800;box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.task-list{margin:.75rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.task{display:flex;align-items:center;gap:.75rem;border-radius:1rem;background:var(--bg);padding:.75rem .875rem}
+.task .ic{display:flex;width:2.75rem;height:2.75rem;flex-shrink:0;align-items:center;justify-content:center;border-radius:999px;color:#fff}
+.task .body{min-width:0;flex:1}
+.task .t{display:block;font-size:1rem;font-weight:700;line-height:1.25}
+.task .s{display:block;font-size:.75rem;font-weight:700;color:var(--dim)}
+.task .act{flex-shrink:0;border-radius:999px;padding:.5rem .875rem;font-size:.875rem;font-weight:800}
+.switch-grid{margin-top:.75rem;display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.switch-btn{display:flex;flex-direction:column;align-items:center;border-radius:1rem;padding:.625rem .25rem;text-align:center;box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.switch-btn .art{width:3rem;height:3rem}
+.switch-btn .s{margin-top:.25rem;font-size:11px;font-weight:800;line-height:1.25}
+/* stickers */
+.progress{margin-top:.75rem;height:1rem;overflow:hidden;border-radius:999px;background:rgba(240,205,85,.5)}
+.progress i{display:block;height:100%;border-radius:999px;background:#fbbf24;transition:width .3s}
+.sticker-grid{margin-top:1rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+@media(min-width:640px){.sticker-grid{grid-template-columns:repeat(3,1fr)}}
+.sticker{display:flex;flex-direction:column;align-items:center;border-radius:1.5rem;background:var(--surface);padding:1rem .5rem;text-align:center;box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.sticker .badge{position:relative;display:flex;width:5rem;height:5rem;align-items:center;justify-content:center;border-radius:999px;font-size:2.25rem}
+.sticker .badge.locked{background:rgba(240,205,85,.4);opacity:.5;filter:grayscale(1)}
+.sticker .badge.earned{box-shadow:0 4px 10px rgba(90,70,0,.18);outline:4px solid rgba(255,255,255,.7)}
+.sticker .name{margin-top:.5rem;font-size:.875rem;font-weight:700;line-height:1.25}
+.sticker .need{margin-top:2px;display:inline-flex;align-items:center;gap:.25rem;font-size:.75rem;font-weight:800}
+/* report */
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.summary-grid .card{padding:1rem}
+.summary-grid .n{margin:0;font-size:1.875rem;font-weight:700;display:flex;align-items:center;gap:.375rem}
+.summary-grid .l{margin:0;font-size:.875rem;font-weight:800;color:var(--dim)}
+.report-section{margin-top:1.25rem}
+.report-section>h2{margin:0;display:flex;align-items:center;gap:.5rem;font-size:1.25rem;font-weight:700}
+.report-box{margin-top:.75rem;overflow:hidden;border-radius:1.5rem;background:var(--surface);box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.report-box>h3{margin:0;padding:.625rem 1rem;font-size:1rem;font-weight:800}
+.report-box ul{margin:0;padding:0;list-style:none}
+.report-box li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-top:1px solid rgba(240,205,85,.4);padding:.625rem 1rem}
+.report-box li:first-child{border-top:none}
+.report-box .bt{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.report-box .bs{display:block;font-size:.75rem;font-weight:700;color:var(--dim)}
+/* modal */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(18,36,47,.6)}
+@media(min-width:640px){.overlay{align-items:center;padding:1rem}}
+.sheet{width:100%;max-width:28rem;max-height:92vh;overflow-y:auto;border-radius:1.5rem 1.5rem 0 0;background:var(--bg);padding:1.25rem;padding-bottom:max(1.25rem,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(min-width:640px){.sheet{border-radius:1.5rem}}
+.sheet-head{margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between}
+.sheet-head h2{margin:0;display:flex;align-items:center;gap:.5rem;font-size:1.5rem;font-weight:700}
+.closebtn{display:flex;width:2.5rem;height:2.5rem;align-items:center;justify-content:center;border-radius:999px;background:var(--surface);box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.star-meanings{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.375rem;text-align:left;font-size:15px;font-weight:600;color:var(--dim)}
+.star-meanings li{display:flex;gap:.5rem}
+.gate-q{margin:1.25rem 0 0;text-align:center;font-size:2.25rem;font-weight:700}
+.gate-opts{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.gate-opts button{border-radius:1rem;background:var(--surface);padding:1rem 0;font-size:1.5rem;font-weight:800;box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.parent-box{border-radius:1.5rem;background:var(--surface);padding:1rem;box-shadow:0 1px 3px rgba(90,70,0,.10);margin-top:1rem}
+.parent-box:first-of-type{margin-top:0}
+.parent-box h3{margin:0;font-size:1.25rem;font-weight:700}
+.parent-box ul{margin:.5rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.375rem;font-size:15px;font-weight:600;color:var(--dim)}
+.price{margin:.75rem 0 0;font-size:1.5rem;font-weight:800}
+.price small{font-size:.875rem;font-weight:700;color:var(--dim)}
+.unlock-btn{margin-top:.75rem;display:flex;width:100%;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;padding:.875rem 1.25rem;font-size:1.125rem;font-weight:800}
+.note{margin:.625rem 0 0;font-size:.75rem;font-weight:600;line-height:1.6;color:var(--dim)}
+/* animation (from original theme) */
+@keyframes pop-in{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+.animate-pop-in{animation:pop-in .45s ease both}
+@keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.animate-wiggle{animation:wiggle .4s ease 2}
+@keyframes shine-sweep{0%{transform:translateX(-130%) rotate(18deg)}55%,100%{transform:translateX(240%) rotate(18deg)}}
+.sticker-shine{position:relative;overflow:hidden}
+.sticker-shine::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shine-sweep 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes mega-bounce{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.09) rotate(2deg)}}
+@keyframes mega-ring{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+.animate-mega{animation:mega-bounce 1.6s ease-in-out infinite,mega-ring 5s linear infinite}
+@keyframes sparkle-float{0%,100%{transform:translateY(0) scale(1);opacity:1}50%{transform:translateY(-7px) scale(1.35);opacity:.75}}
+.animate-sparkle{animation:sparkle-float 1.4s ease-in-out infinite}
+@keyframes plant-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.animate-plant-sway{transform-origin:50% 90%;animation:plant-sway 3.2s ease-in-out infinite}
+@keyframes droplet-fall{0%{transform:translateY(-14px);opacity:0}25%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+.animate-droplet{animation:droplet-fall .9s ease-in infinite}
+@media(prefers-reduced-motion:reduce){.animate-pop-in,.animate-wiggle,.animate-mega,.animate-sparkle,.animate-plant-sway,.animate-droplet,.sticker-shine::after{animation:none}}
+
+/* classic story card + stage picture */
+.stage-pic{position:relative;flex-shrink:0;width:56px;height:56px}
+.stage-pic img{width:56px;height:56px;border-radius:1rem;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.stage-pic.locked img{opacity:.7;filter:saturate(.5)}
+.stage-pic .lockbadge{position:absolute;right:-4px;bottom:-4px;display:flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:999px;background:var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.classic-card{margin-top:.75rem;overflow:hidden;border-radius:1.5rem;background:var(--surface);box-shadow:0 1px 3px rgba(90,70,0,.12)}
+.classic-btn{display:flex;width:100%;text-align:left;padding:0;align-items:stretch}
+.classic-btn:active{transform:scale(.99)}
+.classic-cover{position:relative;flex:0 0 44%;overflow:hidden;background:#fff}
+.classic-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.classic-meta{flex:1;padding:.875rem 1rem;display:flex;flex-direction:column;justify-content:center;gap:.25rem}
+.classic-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:.25rem;border-radius:999px;padding:.25rem .625rem;font-size:.75rem;font-weight:800;color:#fff}
+.quizgrid{grid-template-columns:repeat(3,1fr)}
+.quizbtn{flex-direction:column;align-items:flex-start;gap:.375rem;padding:.75rem .75rem}
+.quizbtn .t{font-size:1rem}
+/* story quiz */
+.story-pic{margin:1rem auto 0;width:min(100%,26rem);overflow:hidden;border-radius:1.5rem;box-shadow:0 1px 3px rgba(90,70,0,.12)}
+.story-pic img{width:100%;aspect-ratio:1.3;object-fit:cover}
+.story-q{margin:1rem auto 0;max-width:28rem;text-align:center;font-size:1.625rem;font-weight:700;line-height:1.3}
+.story-from{margin:.375rem 0 0;text-align:center;font-size:.875rem;font-weight:800;color:var(--dim)}
+.hear-btn{margin:.75rem auto 0;display:flex;align-items:center;gap:.5rem;border-radius:999px;padding:.625rem 1.125rem;font-size:1rem;font-weight:800;color:#fff;box-shadow:0 4px 10px rgba(90,70,0,.18)}
+.option-text{font-size:1.375rem;padding:1rem 1.25rem}
+/* spell backspace/check */
+.spell-actions{margin-top:1.25rem;display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap}
+.backspace-btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;background:var(--surface);padding:.75rem 1.25rem;font-size:1.125rem;font-weight:800;box-shadow:0 4px 10px rgba(90,70,0,.14)}
+.backspace-btn:active{transform:scale(.95)}
+.check-btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.75rem 1.5rem;font-size:1.125rem;font-weight:800;color:#fff;box-shadow:0 4px 10px rgba(90,70,0,.18)}
+.check-btn:active{transform:scale(.95)}
+/* garden water overlay + collection + locked plants */
+.plant-wrap{position:relative}
+.water-overlay{position:absolute;right:.75rem;bottom:.75rem;z-index:3;display:inline-flex;align-items:center;gap:.375rem;border-radius:999px;background:#0ea5e9;color:#fff;padding:.625rem 1.125rem;font-size:1.0625rem;font-weight:800;box-shadow:0 4px 12px rgba(14,116,144,.4)}
+.water-overlay:active{transform:scale(.95)}
+.water-hint{position:absolute;right:.75rem;bottom:.75rem;z-index:3;border-radius:999px;background:rgba(255,255,255,.88);color:var(--dim);padding:.5rem .875rem;font-size:.8125rem;font-weight:800;box-shadow:0 2px 6px rgba(90,70,0,.15);max-width:70%;text-align:center}
+.locked-plant{opacity:.85}
+.locked-plant .plant-visual{filter:saturate(.45);opacity:.75}
+.unlock-bar{margin-top:.5rem;height:.625rem;overflow:hidden;border-radius:999px;background:rgba(240,205,85,.5)}
+.unlock-bar i{display:block;height:100%;background:#fbbf24;border-radius:999px}
+.collection-grid{margin-top:.75rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+@media(min-width:640px){.collection-grid{grid-template-columns:repeat(5,1fr)}}
+.collection-card{border-radius:1.5rem;background:var(--surface);padding:.625rem .5rem;text-align:center;box-shadow:0 1px 3px rgba(90,70,0,.10)}
+.collection-card .art{width:80px;height:76px;margin:0 auto}
+.switch-grid{grid-template-columns:repeat(4,1fr)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<audio id="player" preload="none"></audio>
+<script>
+"use strict";
+/* WordSprout (static / Codemagic build) — faithful port of the original
+   WordSprout: same watercolor header, nav artwork, story pictures
+   (one per sentence), pre-recorded read-aloud, plants, stickers, report
+   card and Parents gate. Progress is saved in localStorage. */
+var BOOKS = [{"id":"three-little-pigs","stage":1,"title":"The Three Little Pigs","focus":"Classic story · Straw, sticks and bricks","classic":true,"aspect":0.994,"pages":["Three little pigs say goodbye to Mum.","The first pig makes a house of straw.","The second pig makes a house of sticks.","The third pig makes a house of bricks.","The third pig works hard all day.","Soon, a big wolf comes down the road.","The wolf knocks on the straw house.","The wolf says, \"Little pig, let me in!\"","The pig says, \"No, I will not let you in!\"","The wolf huffs and puffs and blows the straw house down!","The first pig runs to the stick house.","The wolf huffs and puffs and blows the stick house down too!","The two pigs run to the brick house.","The wolf huffs and puffs, but the brick house stands strong.","The wolf is tired and his cheeks hurt.","The wolf runs away into the forest.","The three pigs are safe and happy together.","The three little pigs live happily in the brick house."]},{"id":"sam-cat","stage":1,"title":"Sam the Cat","focus":"Sounds: s a t p i n m d","classic":false,"aspect":1.439,"pages":["This is Sam, my cat.","Sam sits on the mat with me.","Look, a rat is running past the garden gate!","Sam is tired now, so it is time for a nap!"]},{"id":"pip-pig","stage":1,"title":"Pip the Pig","focus":"Sounds: g o c k e u r","classic":false,"aspect":1.458,"pages":["Pip is a little pig on the farm.","Pip likes to dig in the mud.","Oh no, Pip is dirty — look at Pip!","The sun is out, so Pip can run and play."]},{"id":"toms-dog","stage":1,"title":"Tom and His Dog","focus":"Sounds: t o m d g u r","classic":false,"aspect":1.001,"pages":["This is Tom and his dog.","Run, dog, run, as fast as you can!","Tom has a red cup because his dog wants a drink too.","Tom gives his good dog a big hug."]},{"id":"at-the-park","stage":1,"title":"At the Park","focus":"Everyday words: park, run, jump, see","classic":false,"aspect":1.48,"pages":["We go to the park in the morning.","I can run, jump and play!","Where is my red cap — can you see it?","There it is under the tree, so let's go home for tea."]},{"id":"my-red-bus","stage":1,"title":"My Big Red Bus","focus":"Everyday words: bus, sit, window, see","classic":false,"aspect":1.528,"pages":["Here comes the big, red bus.","We get on the bus with Mum.","I sit by the window — what can you see?","We see a cat, a dog and a man on a bike."]},{"id":"time-for-eggs","stage":1,"title":"Time for Eggs","focus":"Everyday words: egg, cup, milk, hungry","classic":false,"aspect":1.349,"pages":["I am hungry, so it is time for breakfast.","Mum cooks eggs in a pan.","I have an egg and a cup of milk.","Yum, thank you, Mum — that was good!"]},{"id":"in-my-garden","stage":1,"title":"In My Garden","focus":"Everyday words: garden, see, grow","classic":false,"aspect":1.525,"pages":["Come and see my garden.","I can see a red rose and a big tree.","A little bug sits on a leaf.","I water the plants so they can grow and grow!"]},{"id":"time-for-bed","stage":1,"title":"Time for Bed","focus":"Everyday words: night, bed, story, love","classic":false,"aspect":1.477,"pages":["It is night and the moon is up.","I put on my pyjamas and brush my teeth.","Dad reads me a story in bed.","Good night, Mum and Dad — I love you!"]},{"id":"crow-and-the-water","stage":2,"title":"The Crow and the Water","focus":"Classic story · Clever Crow","classic":true,"aspect":0.986,"pages":["Crow is thirsty on a hot day.","Crow sees a jug under a tree.","There is water in the jug.","But the water is too low.","Crow tries and tries, but he cannot reach the water.","Then Crow sees some small stones.","Crow picks up one stone.","Plop, the stone goes into the jug!","Crow puts in more and more stones.","The water goes up and up.","Now Crow can drink the water!","Clever Crow is happy and not thirsty now."]},{"id":"ben-hen","stage":2,"title":"Ben and the Hen","focus":"Sounds: h b f l and ck","classic":false,"aspect":1.479,"pages":["Ben lives on a farm and he has a hen.","The hen is running up the hill — come back, hen!","Ben looks in the big box — is the hen in here?","There she is, so Ben gives the hen a hug!"]},{"id":"frog-pond","stage":2,"title":"The Frog in the Pond","focus":"Word endings: -og, -uck, -ump","classic":false,"aspect":1.496,"pages":["A frog sits on a log by the pond.","Jump, frog, jump — you can jump so high!","A duck swims past — hello, duck!","The frog and the duck play in the water."]},{"id":"the-lost-hat","stage":2,"title":"The Lost Hat","focus":"Question words: where, is it","classic":false,"aspect":1.425,"pages":["Oh no, Jack has lost his hat!","Jack looks under the bed, but the hat is not there.","Jack looks in the box, but the hat is not there either.","Look, the pup has the hat — silly pup!"]},{"id":"jack-and-his-pup","stage":2,"title":"Jack and His Pup","focus":"Sounds: j, ck, and soft words","classic":false,"aspect":0.999,"pages":["Jack has a new pup that is small and soft.","The pup likes to run in the grass.","Jack throws a ball for his pup to fetch.","The tired pup sleeps on Jack's lap."]},{"id":"fun-in-the-sun","stage":2,"title":"Fun in the Sun","focus":"Everyday words: hot, sunny, play, fun","classic":false,"aspect":1.52,"pages":["It is a hot, sunny day.","We put on our hats and run outside.","We kick a ball and skip with a rope.","It is time for a cold drink — this is fun!"]},{"id":"the-duck-family","stage":2,"title":"The Duck Family","focus":"Counting and family words","classic":false,"aspect":1.549,"pages":["Look at the ducks on the pond.","One, two, three little ducks swim with Mum.","The ducks look for food in the water.","Here comes Dad duck, so now the family is together."]},{"id":"hop-and-jump","stage":2,"title":"Hop and Jump","focus":"Action words: hop, skip, jump, run","classic":false,"aspect":1.526,"pages":["Today is sports day at school.","We hop, we skip and we jump.","Ben runs fast — come on, Ben, you can do it!","Well done, everyone — we all get a big clap!"]},{"id":"a-picnic-lunch","stage":2,"title":"A Picnic Lunch","focus":"Everyday words: lunch, sit, apple, drink","classic":false,"aspect":1.469,"pages":["We take our lunch to the park.","We sit on a mat under a big tree.","I have a sandwich, an apple and a drink.","Look, a little bird wants some lunch too!"]},{"id":"boy-who-cried-wolf","stage":3,"title":"The Boy Who Cried Wolf","focus":"Classic story · Always tell the truth","classic":true,"aspect":1.315,"pages":["Leo looks after sheep on a green hill.","Leo is bored because nothing ever happens.","One day, Leo has a naughty idea.","He runs down the hill and shouts, \"Wolf, wolf!\"","The people run up the hill to help.","But there is no wolf at all!","Leo laughs, but the people are cross.","The next day, Leo cries, \"Wolf, wolf!\"","The people run up the hill, but there is still no wolf.","Then a real wolf comes out of the forest!","Leo shouts, \"Help, a wolf is here!\"","But nobody believes Leo this time.","The wolf eats all the sheep.","Leo is sad and all alone on the hill.","Leo says sorry to everyone in the village.","Now Leo always tells the truth."]},{"id":"sheep-rain","stage":3,"title":"The Sheep in the Rain","focus":"Sounds: sh, ai, ee, oa","classic":false,"aspect":2.237,"pages":["Sheep is going home on the train.","Oh no, it is starting to rain!","Poor Sheep is wet and cold!","Here comes Goat with a warm coat.","Thank you, Goat — this coat is so warm!","The sun is back, so Sheep is happy and dry."]},{"id":"chip-fish","stage":3,"title":"Chip the Fish","focus":"Sounds: ch, sh, ng","classic":false,"aspect":0.985,"pages":["Chip is a little fish who lives in the sea.","Chip is hungry, so he is looking for lunch.","He swims past a big ship and a shiny shell.","Chip finds some green plants to eat.","Yum, yum, Chip eats and eats!","Now Chip sings a song with his fish friends."]},{"id":"seal-eat","stage":3,"title":"What Does a Seal Eat?","focus":"Question: What does a seal eat?","classic":false,"aspect":2.101,"pages":["We are at the zoo — come and see the seals!","The seals swim and play in the water.","It is time for lunch — what does a seal eat?","A seal eats fish — lots and lots of fish!","Look, this seal can jump for a fish.","Goodbye, seals — see you next time!"]},{"id":"whose-dress","stage":3,"title":"Whose Dress Is This?","focus":"Question: Whose dress is this?","classic":false,"aspect":1.839,"pages":["Mum finds a dress on the chair.","Whose dress is this — is it yours, Emma?","No, it is not mine because my dress is green.","Grandma says the dress is too small for her.","It is Lily's dress because she left it here!","Thank you, Mum — I love this dress!"]},{"id":"a-boat-trip","stage":3,"title":"A Boat Trip","focus":"Sounds: oa, ee, and sea words","classic":false,"aspect":0.975,"pages":["Today we are going on a boat.","The boat goes up and down on the sea.","I can see fish in the clear blue water.","Look, a goat is standing on the rock over there!","We eat our yummy lunch on the boat.","That was a great trip — can we go again?"]},{"id":"the-night-owl","stage":3,"title":"The Night Owl","focus":"Sounds: ow, ou, and night words","classic":false,"aspect":0.992,"pages":["When the moon comes out, Owl wakes up.","Owl looks at the stars in the dark sky.","Owl can see a little mouse down below.","The mouse runs back to its little house.","All the animals are asleep now — shh!","Good night, Owl — see you tomorrow night."]},{"id":"going-shopping","stage":3,"title":"Going Shopping","focus":"Sounds: sh, ch, ee","classic":false,"aspect":2.211,"pages":["Mum and I go shopping on Saturday.","We need bread, cheese and three green apples.","I help Mum by putting the food in the bag.","Look at those pretty flowers — can we buy some?","Yes, we can buy some flowers for Grandma!","Grandma smiles and says thank you for the flowers."]},{"id":"the-little-snail","stage":3,"title":"The Little Snail","focus":"Sounds: ai, and slow / fast words","classic":false,"aspect":2.274,"pages":["Snail is very slow, but he wants to see the sea.","He goes past the flowers and the tall green grass.","It starts to rain, but Snail is not afraid.","A kind bird offers to take Snail to the sea.","Now Snail can see the big, blue sea!","Thank you, Bird — this is the best day ever!"]},{"id":"tortoise-and-the-hare","stage":4,"title":"The Tortoise and the Hare","focus":"Classic story · Slow and steady","classic":true,"aspect":0.996,"pages":["Harry the hare was the fastest animal in the forest.","He loved showing everyone how fast he could run.","Tilly the tortoise was slow and quiet.","One day, Harry laughed at Tilly's slow feet.","Tilly smiled and said, \"Let us have a race!\"","All the animals came to watch the race.","The fox waved a flag and the race began.","Harry ran fast and soon was far ahead.","Tilly walked slowly, one step at a time.","Harry looked back, but he could not see Tilly.","\"I have lots of time for a nap,\" said Harry.","Harry lay down under a shady tree.","Soon, Harry was fast asleep and snoring.","Tilly kept walking past the sleeping hare.","She did not stop, even when her feet felt tired.","Harry woke up and ran as fast as he could.","But Tilly crossed the line first, and everyone cheered!","Slow and steady can win the race."]},{"id":"jake-cake","stage":4,"title":"Jake Bakes a Cake","focus":"Magic e: a-e words","classic":false,"aspect":1.884,"pages":["Jake loves to bake with his grandma.","Today they are making a big cake for Kate.","Jake puts in flour, eggs and sweet strawberries.","The cake in the oven smells so nice!","Kate takes a big bite — this cake is great!","Well done, Jake — you are a super baker!"]},{"id":"brave-fox","stage":4,"title":"The Brave Fox","focus":"Blends and magic e","classic":false,"aspect":0.986,"pages":["A brave little fox lived beside a lake.","One morning, Fox saw a big stone on the hill.","Oh no, the stone is rolling down the hill!","The rabbits are playing below — look out!","Fox runs fast and stops the stone — he did it!","Hooray for Fox — all the animals cheer!"]},{"id":"where-are-the-children","stage":4,"title":"Where Are the Children?","focus":"Question: Where are the children?","classic":false,"aspect":1.885,"pages":["It is time for school, but where are the children?","The children are not in the garden.","The children are not behind the tree either.","Listen, I can hear singing in the classroom!","There they are — the children are singing a song!","Come in, everyone — it is time to start!"]},{"id":"what-can-you-see","stage":4,"title":"What Can You See?","focus":"Question: What can you see?","classic":false,"aspect":0.997,"pages":["We are at the beach with Grandpa.","What can you see, Grandpa — is it a boat?","I can see a fish in the water!","Look up — what can you see in the sky?","I can see a kite and three white birds.","This is the best day because I love the beach!"]},{"id":"at-the-seaside","stage":4,"title":"A Day at the Seaside","focus":"Longer everyday sentences","classic":false,"aspect":0.993,"pages":["We take the train to the seaside.","First, we make a big castle in the sand.","Then we swim in the cold sea!","For lunch we have yummy fish and chips.","Look, a crab is walking on the sand!","It is time to go home — goodbye, seaside!"]},{"id":"the-kind-baker","stage":4,"title":"The Kind Baker","focus":"Kindness and everyday words","classic":false,"aspect":0.99,"pages":["Mr Baker makes bread every morning.","His cakes and pies smell sweet and warm.","A little girl has no money for a cake.","Mr Baker smiles and gives her a cake.","The girl says thank you with a big smile.","Being kind makes everyone happy."]},{"id":"my-new-bike","stage":4,"title":"My New Bike","focus":"Magic e: i-e words","classic":false,"aspect":1.001,"pages":["For my birthday, I got a new bike!","It is red and shiny, with a little bell.","Dad helps me sit up straight and hold on tight.","Look at me riding down the path!","I fall down, but I get up and try again.","Now I can ride all by myself — well done, me!"]},{"id":"the-sleepy-bear","stage":4,"title":"The Sleepy Bear","focus":"Seasons and longer sentences","classic":false,"aspect":2.25,"pages":["It is winter, and Bear is very sleepy.","Bear finds a warm, dark cave on the hill.","He says goodbye to Fox, Owl and Rabbit.","Bear sleeps and sleeps all winter long.","When spring comes, Bear wakes up at last.","Hello, everyone — Bear is back, so let's play!"]}];
+var SPELLING_WORDS = {1:["cat","pig","dog","mat","egg","cup"],2:["hen","frog","duck","hat","pup","box"],3:["sheep","fish","seal","dress","boat","owl"],4:["cake","bike","kite","stone","lake","bear"]};
+var LISTENING_WORDS = {1:["cat","pig","dog","rat","mat","sun","egg","cup"],2:["hen","frog","duck","box","log","hill","hat","pup"],3:["sheep","fish","rain","goat","ship","coat","seal","dress","boat","owl"],4:["cake","fox","stone","lake","bake","smile","bike","kite","bear"]};
+var STORY_QUESTIONS = [{"id":"s1-pip-name","stage":1,"bookId":"pip-pig","bookTitle":"Pip the Pig","panel":0,"question":"What is the name of the pig?","answer":"Pip","options":["Pip","Sam","Tom"],"audio":"story-q-s1-pip-name.mp3"},{"id":"s1-sam-name","stage":1,"bookId":"sam-cat","bookTitle":"Sam the Cat","panel":0,"question":"What is the name of the cat?","answer":"Sam","options":["Sam","Pip","Ben"],"audio":"story-q-s1-sam-name.mp3"},{"id":"s1-tom-drink","stage":1,"bookId":"toms-dog","bookTitle":"Tom and His Dog","panel":2,"question":"What does Tom give his dog to drink?","answer":"Water","options":["Water","Milk","Juice"],"audio":"story-q-s1-tom-drink.mp3"},{"id":"s1-park-cap","stage":1,"bookId":"at-the-park","bookTitle":"At the Park","panel":2,"question":"What has the girl lost at the park?","answer":"Her red cap","options":["Her red cap","Her shoe","Her bag"],"audio":"story-q-s1-park-cap.mp3"},{"id":"s1-bus-colour","stage":1,"bookId":"my-red-bus","bookTitle":"My Big Red Bus","panel":0,"question":"What colour is the bus?","answer":"Red","options":["Red","Blue","Green"],"audio":"story-q-s1-bus-colour.mp3"},{"id":"s1-eggs-breakfast","stage":1,"bookId":"time-for-eggs","bookTitle":"Time for Eggs","panel":2,"question":"What does the girl have for breakfast?","answer":"An egg and milk","options":["An egg and milk","Cake and tea","Bread and jam"],"audio":"story-q-s1-eggs-breakfast.mp3"},{"id":"s1-garden-bug","stage":1,"bookId":"in-my-garden","bookTitle":"In My Garden","panel":2,"question":"What sits on a leaf in the garden?","answer":"A little bug","options":["A little bug","A frog","A duck"],"audio":"story-q-s1-garden-bug.mp3"},{"id":"s1-bed-story","stage":1,"bookId":"time-for-bed","bookTitle":"Time for Bed","panel":2,"question":"Who reads a story in bed?","answer":"Dad","options":["Dad","Mum","Grandma"],"audio":"story-q-s1-bed-story.mp3"},{"id":"s1-crow-jug","stage":2,"bookId":"crow-and-the-water","bookTitle":"The Crow and the Water","panel":1,"question":"What does Crow see under the tree?","answer":"A jug","options":["A jug","A cake","A bus"],"audio":"story-q-s1-crow-jug.mp3"},{"id":"s1-crow-low","stage":2,"bookId":"crow-and-the-water","bookTitle":"The Crow and the Water","panel":3,"question":"Why can Crow not drink the water?","answer":"It is too low","options":["It is too low","It is too hot","There is no water"],"audio":"story-q-s1-crow-low.mp3"},{"id":"s1-crow-stones","stage":2,"bookId":"crow-and-the-water","bookTitle":"The Crow and the Water","panel":6,"question":"What does Crow put into the jug?","answer":"Stones","options":["Stones","Apples","Leaves"],"audio":"story-q-s1-crow-stones.mp3"},{"id":"s1-crow-up","stage":2,"bookId":"crow-and-the-water","bookTitle":"The Crow and the Water","panel":9,"question":"What happens after Crow puts in the stones?","answer":"The water goes up","options":["The water goes up","The jug breaks","Crow goes to sleep"],"audio":"story-q-s1-crow-up.mp3"},{"id":"s2-hen-hill","stage":2,"bookId":"ben-hen","bookTitle":"Ben and the Hen","panel":1,"question":"Where does the hen run?","answer":"Up the hill","options":["Up the hill","Into the sea","Under the bed"],"audio":"story-q-s2-hen-hill.mp3"},{"id":"s2-frog-duck","stage":2,"bookId":"frog-pond","bookTitle":"The Frog in the Pond","panel":3,"question":"Who plays with the frog in the water?","answer":"A duck","options":["A duck","A cat","A pig"],"audio":"story-q-s2-frog-duck.mp3"},{"id":"s2-hat-pup","stage":2,"bookId":"the-lost-hat","bookTitle":"The Lost Hat","panel":3,"question":"Who has Jack's hat at the end?","answer":"The pup","options":["The pup","Ben","Mum"],"audio":"story-q-s2-hat-pup.mp3"},{"id":"s2-pup-ball","stage":2,"bookId":"jack-and-his-pup","bookTitle":"Jack and His Pup","panel":2,"question":"What does Jack throw for his pup?","answer":"A ball","options":["A ball","A cake","A hat"],"audio":"story-q-s2-pup-ball.mp3"},{"id":"s2-sun-drink","stage":2,"bookId":"fun-in-the-sun","bookTitle":"Fun in the Sun","panel":3,"question":"What do the children have when they are hot?","answer":"A cold drink","options":["A cold drink","Hot soup","A warm coat"],"audio":"story-q-s2-sun-drink.mp3"},{"id":"s2-ducks-three","stage":2,"bookId":"the-duck-family","bookTitle":"The Duck Family","panel":1,"question":"How many little ducks swim with Mum?","answer":"Three","options":["Three","Two","Five"],"audio":"story-q-s2-ducks-three.mp3"},{"id":"s2-sports-school","stage":2,"bookId":"hop-and-jump","bookTitle":"Hop and Jump","panel":0,"question":"Where is sports day?","answer":"At school","options":["At school","At the beach","On a farm"],"audio":"story-q-s2-sports-school.mp3"},{"id":"s2-picnic-bird","stage":2,"bookId":"a-picnic-lunch","bookTitle":"A Picnic Lunch","panel":3,"question":"Who wants some picnic lunch too?","answer":"A little bird","options":["A little bird","A bear","A frog"],"audio":"story-q-s2-picnic-bird.mp3"},{"id":"s2-pigs-straw","stage":1,"bookId":"three-little-pigs","bookTitle":"The Three Little Pigs","panel":1,"question":"What is the first pig's house made of?","answer":"Straw","options":["Straw","Bricks","Sticks"],"audio":"story-q-s2-pigs-straw.mp3"},{"id":"s2-pigs-bricks","stage":1,"bookId":"three-little-pigs","bookTitle":"The Three Little Pigs","panel":3,"question":"What is the third pig's house made of?","answer":"Bricks","options":["Bricks","Straw","Paper"],"audio":"story-q-s2-pigs-bricks.mp3"},{"id":"s2-pigs-blow","stage":1,"bookId":"three-little-pigs","bookTitle":"The Three Little Pigs","panel":9,"question":"What does the wolf do to the straw house?","answer":"He blows it down","options":["He blows it down","He paints it","He sleeps in it"],"audio":"story-q-s2-pigs-blow.mp3"},{"id":"s2-pigs-strong","stage":1,"bookId":"three-little-pigs","bookTitle":"The Three Little Pigs","panel":13,"question":"Which house stands strong?","answer":"The brick house","options":["The brick house","The straw house","The stick house"],"audio":"story-q-s2-pigs-strong.mp3"},{"id":"s3-sheep-coat","stage":3,"bookId":"sheep-rain","bookTitle":"The Sheep in the Rain","panel":3,"question":"Who brings Sheep a warm coat?","answer":"Goat","options":["Goat","Duck","Fox"],"audio":"story-q-s3-sheep-coat.mp3"},{"id":"s3-chip-plants","stage":3,"bookId":"chip-fish","bookTitle":"Chip the Fish","panel":3,"question":"What does Chip find to eat?","answer":"Green plants","options":["Green plants","Cake","Bread"],"audio":"story-q-s3-chip-plants.mp3"},{"id":"s3-seal-fish","stage":3,"bookId":"seal-eat","bookTitle":"What Does a Seal Eat?","panel":3,"question":"What does a seal eat?","answer":"Fish","options":["Fish","Apples","Eggs"],"audio":"story-q-s3-seal-fish.mp3"},{"id":"s3-dress-lily","stage":3,"bookId":"whose-dress","bookTitle":"Whose Dress Is This?","panel":4,"question":"Whose dress is it?","answer":"Lily's","options":["Lily's","Emma's","Grandma's"],"audio":"story-q-s3-dress-lily.mp3"},{"id":"s3-boat-goat","stage":3,"bookId":"a-boat-trip","bookTitle":"A Boat Trip","panel":3,"question":"What animal stands on the rock?","answer":"A goat","options":["A goat","A sheep","A horse"],"audio":"story-q-s3-boat-goat.mp3"},{"id":"s3-owl-mouse","stage":3,"bookId":"the-night-owl","bookTitle":"The Night Owl","panel":2,"question":"What does Owl see down below?","answer":"A little mouse","options":["A little mouse","A frog","A cat"],"audio":"story-q-s3-owl-mouse.mp3"},{"id":"s3-shopping-flowers","stage":3,"bookId":"going-shopping","bookTitle":"Going Shopping","panel":5,"question":"Who are the flowers for?","answer":"Grandma","options":["Grandma","Mum","Emma"],"audio":"story-q-s3-shopping-flowers.mp3"},{"id":"s3-snail-bird","stage":3,"bookId":"the-little-snail","bookTitle":"The Little Snail","panel":3,"question":"Who helps Snail get to the sea?","answer":"A kind bird","options":["A kind bird","A fish","A duck"],"audio":"story-q-s3-snail-bird.mp3"},{"id":"s3-wolf-sheep","stage":3,"bookId":"boy-who-cried-wolf","bookTitle":"The Boy Who Cried Wolf","panel":0,"question":"What does Leo look after on the hill?","answer":"Sheep","options":["Sheep","Pigs","Ducks"],"audio":"story-q-s3-wolf-sheep.mp3"},{"id":"s3-wolf-why","stage":3,"bookId":"boy-who-cried-wolf","bookTitle":"The Boy Who Cried Wolf","panel":4,"question":"Why do the people run up the hill the first time?","answer":"They think a wolf is there","options":["They think a wolf is there","They want lunch","They are playing a game"],"audio":"story-q-s3-wolf-why.mp3"},{"id":"s3-wolf-real","stage":3,"bookId":"boy-who-cried-wolf","bookTitle":"The Boy Who Cried Wolf","panel":11,"question":"What happens when the real wolf comes?","answer":"Nobody believes Leo","options":["Nobody believes Leo","Everyone runs to help","Leo laughs"],"audio":"story-q-s3-wolf-real.mp3"},{"id":"s3-wolf-learn","stage":3,"bookId":"boy-who-cried-wolf","bookTitle":"The Boy Who Cried Wolf","panel":15,"question":"What does Leo learn at the end?","answer":"Always tell the truth","options":["Always tell the truth","Run very fast","Shout very loudly"],"audio":"story-q-s3-wolf-learn.mp3"},{"id":"s4-jake-kate","stage":4,"bookId":"jake-cake","bookTitle":"Jake Bakes a Cake","panel":1,"question":"Who is the cake for?","answer":"Kate","options":["Kate","Jake","Grandma"],"audio":"story-q-s4-jake-kate.mp3"},{"id":"s4-fox-stone","stage":4,"bookId":"brave-fox","bookTitle":"The Brave Fox","panel":4,"question":"What does Fox stop on the hill?","answer":"A big stone","options":["A big stone","A bus","A ball"],"audio":"story-q-s4-fox-stone.mp3"},{"id":"s4-children-where","stage":4,"bookId":"where-are-the-children","bookTitle":"Where Are the Children?","panel":4,"question":"Where are the children?","answer":"In the classroom","options":["In the classroom","In the garden","Behind the tree"],"audio":"story-q-s4-children-where.mp3"},{"id":"s4-see-sky","stage":4,"bookId":"what-can-you-see","bookTitle":"What Can You See?","panel":4,"question":"What can the child see in the sky?","answer":"A kite and three birds","options":["A kite and three birds","A boat and fish","A train and a bus"],"audio":"story-q-s4-see-sky.mp3"},{"id":"s4-seaside-crab","stage":4,"bookId":"at-the-seaside","bookTitle":"A Day at the Seaside","panel":4,"question":"What walks on the sand?","answer":"A crab","options":["A crab","A duck","A cat"],"audio":"story-q-s4-seaside-crab.mp3"},{"id":"s4-baker-cake","stage":4,"bookId":"the-kind-baker","bookTitle":"The Kind Baker","panel":3,"question":"What does Mr Baker give the little girl?","answer":"A cake","options":["A cake","A flower","A book"],"audio":"story-q-s4-baker-cake.mp3"},{"id":"s4-bike-red","stage":4,"bookId":"my-new-bike","bookTitle":"My New Bike","panel":1,"question":"What colour is the new bike?","answer":"Red","options":["Red","Blue","Green"],"audio":"story-q-s4-bike-red.mp3"},{"id":"s4-bear-cave","stage":4,"bookId":"the-sleepy-bear","bookTitle":"The Sleepy Bear","panel":1,"question":"Where does Bear sleep in winter?","answer":"In a cave","options":["In a cave","In a tree","In a house"],"audio":"story-q-s4-bear-cave.mp3"},{"id":"s4-hare-fastest","stage":4,"bookId":"tortoise-and-the-hare","bookTitle":"The Tortoise and the Hare","panel":0,"question":"Who is the fastest animal in the forest?","answer":"Harry the hare","options":["Harry the hare","Tilly the tortoise","The fox"],"audio":"story-q-s4-hare-fastest.mp3"},{"id":"s4-tilly-race","stage":4,"bookId":"tortoise-and-the-hare","bookTitle":"The Tortoise and the Hare","panel":4,"question":"Who asks for a race?","answer":"Tilly the tortoise","options":["Tilly the tortoise","Harry the hare","The fox"],"audio":"story-q-s4-tilly-race.mp3"},{"id":"s4-harry-nap","stage":4,"bookId":"tortoise-and-the-hare","bookTitle":"The Tortoise and the Hare","panel":11,"question":"What does Harry do under the tree?","answer":"He has a nap","options":["He has a nap","He eats lunch","He reads a book"],"audio":"story-q-s4-harry-nap.mp3"},{"id":"s4-tilly-first","stage":4,"bookId":"tortoise-and-the-hare","bookTitle":"The Tortoise and the Hare","panel":16,"question":"Who crosses the finish line first?","answer":"Tilly","options":["Tilly","Harry","The fox"],"audio":"story-q-s4-tilly-first.mp3"}];
+var STAGE_META = {1:{name:"First Sounds",color:"#D64541"},2:{name:"More Sounds",color:"#C77400"},3:{name:"Letter Teams",color:"#2F7D3B"},4:{name:"Super Reader",color:"#6A4FB5"}};
+var PRICE_LABEL = "HK$38", GARDEN_PRICE_LABEL = "HK$8";
+/* Real Apple In-App Purchases via the native StoreKit bridge.
+   Unlock flags are only changed by window.__iapResult below, using
+   verified entitlements from native code - tapping a button alone
+   never unlocks anything. */
+var IAP_UNLOCK_ID = "com.wordsprout.bwapp.unlockall";
+var IAP_BOOST_ID = "com.wordsprout.bwapp.gardenboost";
+var iapBusy = false, iapNotice = "";
+function iapBridge(){ return (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.iap) || null; }
+function iapSend(action, productId){
+  var bridge = iapBridge();
+  if(!bridge){ iapBusy=false; iapNotice="Purchases are available in the App Store app."; render(); return false; }
+  var msg = {action:action}; if(productId) msg.productId = productId;
+  bridge.postMessage(msg); return true;
+}
+window.__iapResult = function(r){
+  if(!r || typeof r !== "object") return;
+  if(r.prices){
+    if(r.prices[IAP_UNLOCK_ID]) PRICE_LABEL = r.prices[IAP_UNLOCK_ID];
+    if(r.prices[IAP_BOOST_ID]) GARDEN_PRICE_LABEL = r.prices[IAP_BOOST_ID];
+  }
+  if(r.entitlements && r.authoritative){
+    S.unlocked = !!r.entitlements[IAP_UNLOCK_ID];
+    S.gardenBoost = !!r.entitlements[IAP_BOOST_ID];
+    save();
+  }
+  if(r.status === "success"){ iapBusy=false; iapNotice="Thank you! Your purchase is complete."; }
+  else if(r.status === "restored"){ iapBusy=false; iapNotice=(S.unlocked||S.gardenBoost)?"Your purchases have been restored.":"No previous purchases were found for this Apple ID."; }
+  else if(r.status === "cancelled"){ iapBusy=false; iapNotice=""; }
+  else if(r.status === "pending" || r.status === "failed"){ iapBusy=false; iapNotice=r.message||"The purchase did not complete. Please try again."; }
+  render();
+};
+var PLANTS = [
+ {id:"sunny",name:"Sunny the Sunflower",short:"Sunny",desc:"A smiley sunflower who loves sunshine and stories.",color:"#D98E00",soft:"#FFF0B8"},
+ {id:"rainbow-mushroom",name:"Rainbow Mushroom",short:"Rainbow",desc:"A magical mushroom house where tiny fairies read.",color:"#D64541",soft:"#FFE3E0"},
+ {id:"star-cactus",name:"Star Cactus",short:"Star",desc:"A brave little cactus who grows a star flower.",color:"#2F7D3B",soft:"#DFF3DC"},
+ {id:"moon-lotus",name:"Moon Lotus",short:"Moon",desc:"A dreamy lotus that glows under the moon.",color:"#6A4FB5",soft:"#E9E2FF"},
+ {id:"bubble-coral",name:"Bubble Coral",short:"Bubble",desc:"A bubbly coral from a fairy-tale sea garden.",color:"#C2507E",soft:"#FFE0EE"},
+ {id:"golden-rose",name:"Golden Rose",short:"Gold Rose",desc:"A shining golden rose for super readers — unlock it with 100 stars!",color:"#B8860B",soft:"#FFF3C4",unlockStars:100},
+ {id:"starry-sky",name:"Starry Sky Flowers",short:"Starry",desc:"A cloud of tiny twinkling star flowers — unlock it with 200 stars!",color:"#7C5CBF",soft:"#EFE9FF",unlockStars:200}
+];
+var GROWTH_STAGES = [
+ {en:"Tiny Seed",note:"A tiny seed is sleeping in the soil."},
+ {en:"First Sprout",note:"A little sprout pops up — hello!"},
+ {en:"Little Leaves",note:"New leaves! Your plant is getting bigger."},
+ {en:"Growing Tall",note:"Look how tall and bright it is growing!"},
+ {en:"Buds Are Coming",note:"Flower buds are coming — keep watering!"},
+ {en:"Nearly Blooming",note:"So shiny and colourful — the flowers are opening!"},
+ {en:"Full Bloom — Most Beautiful!",note:"Full bloom! Your plant is at its most beautiful."}
+];
+var MILESTONES = [
+ {stars:20,emoji:"⭐",name:"Star Starter",gradient:"linear-gradient(135deg,#FFE066,#FFB703)"},
+ {stars:40,emoji:"🌈",name:"Rainbow Reader",gradient:"linear-gradient(135deg,#FFD6E0,#A0E7FF)"},
+ {stars:60,emoji:"🦋",name:"Butterfly Bookworm",gradient:"linear-gradient(135deg,#CDB4FF,#FFC8DD)"},
+ {stars:80,emoji:"🐬",name:"Dolphin Reader",gradient:"linear-gradient(135deg,#90E0EF,#48CAE4)"},
+ {stars:100,emoji:"🏆",name:"Super Trophy",gradient:"linear-gradient(135deg,#FFD60A,#FF9E00)"},
+ {stars:120,emoji:"🚀",name:"Rocket Reader",gradient:"linear-gradient(135deg,#BDE0FE,#FFAFCC)"},
+ {stars:140,emoji:"🦄",name:"Unicorn Friend",gradient:"linear-gradient(135deg,#FFC8DD,#CDB4FF)"},
+ {stars:160,emoji:"🏰",name:"Story Castle",gradient:"linear-gradient(135deg,#F1C27D,#E0AAFF)"},
+ {stars:180,emoji:"🐲",name:"Dragon Reader",gradient:"linear-gradient(135deg,#B9FBC0,#52B788)"},
+ {stars:200,emoji:"👑",name:"Reading Royalty",gradient:"linear-gradient(135deg,#FFE45E,#FF8FA3)"}
+];
+var DAILY_TASKS = [
+ {id:"task-read",title:"Read 1 storybook",hint:"Pick any book and read it to the end!",boostOnly:false},
+ {id:"task-quiz",title:"Finish 1 quiz",hint:"Try Spell It!, Listen & Pick or Story Quiz, any stage.",boostOnly:true},
+ {id:"task-stars",title:"Do 2 learning activities",hint:"Any mix: books and quizzes both count!",boostOnly:true}
+];
+
+/* ---------- state (localStorage, same shape as the original server state) ---------- */
+var LS_KEY = "wordsprout_v2";
+function defaultState(){return {unlocked:false,gardenBoost:false,progress:{},quizHistory:[],totalStars:0,garden:{plantId:null,totalWaterings:0},claims:[],collection:[]};}
+var S = defaultState();
+try{
+  var raw = localStorage.getItem(LS_KEY);
+  if(raw){ var parsed = JSON.parse(raw); if(parsed && typeof parsed==="object") S = Object.assign(defaultState(), parsed); }
+  else { /* carry unlock flags over from the earlier simplified static build */
+    var old = JSON.parse(localStorage.getItem("wordsprout_static_v1")||"null");
+    if(old){ S.unlocked = !!old.unlocked; S.gardenBoost = !!old.boost; }
+  }
+}catch(e){}
+if(!S.progress) S.progress={}; if(!S.quizHistory) S.quizHistory=[]; if(!S.claims) S.claims=[];
+if(!S.garden) S.garden={plantId:null,totalWaterings:0};
+if(!S.collection) S.collection=[];
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
+save();
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shuffle(items){var c=items.slice();for(var i=c.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=c[i];c[i]=c[j];c[j]=t;}return c;}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function isToday(iso){if(!iso)return false;var d=new Date(iso);if(isNaN(d.getTime()))return false;return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")===todayKey();}
+function formatDate(iso){if(!iso)return "";var d=new Date(iso);if(isNaN(d.getTime()))return "";return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();}
+function quizStarsFor(score,total){if(total<=0)return 1;if(score>=total)return 3;if(score>=Math.ceil(total*0.6))return 2;return 1;}
+function plantStage(w){return Math.min(7,1+Math.max(0,w));}
+function plantById(id){for(var i=0;i<PLANTS.length;i++)if(PLANTS[i].id===id)return PLANTS[i];return PLANTS[0];}
+function plantLocked(p){return p.unlockStars!==undefined && S.totalStars<p.unlockStars;}
+function bookById(id){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].id===id)return BOOKS[i];return null;}
+function stageLocked(stage){return stage>1 && !S.unlocked;}
+function todayActivity(){
+  var b=0,q=0,k;
+  for(k in S.progress){ if(isToday(S.progress[k].finishedAt)) b++; }
+  S.quizHistory.forEach(function(h){ if(isToday(h.createdAt)) q++; });
+  return {booksToday:b,quizzesToday:q,activitiesToday:b+q};
+}
+function taskDone(task,a){return task.id==="task-read"?a.booksToday>=1:task.id==="task-quiz"?a.quizzesToday>=1:a.activitiesToday>=2;}
+function claimedToday(taskId){return S.claims.some(function(c){return c.date===todayKey()&&c.taskId===taskId;});}
+function quizBest(stage,kind){
+  var best=null;
+  S.quizHistory.forEach(function(h){ if(h.stage===stage&&h.kind===kind&&(!best||h.score>best.best)) best={best:h.score,total:h.total}; });
+  return best;
+}
+function panelSrc(book,i){return "assets/panels/"+book.id+"-p"+(i+1)+".webp";}
+function pageAudio(book,i){return "assets/audio/"+book.id+"-p"+(i+1)+".mp3";}
+function wordAudio(w){return "assets/audio/word-"+w+".mp3";}
+
+/* ---------- icons (inline SVG, Lucide-style strokes) ---------- */
+var ICON_PATHS = {
+ star:'<path d="M11.5 2.3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.1 9.1l6.5-.9z"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+ shield:'<path d="M20 13c0 5-3.5 7.5-7.7 9a.6.6 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+ sprout:'<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+ bell:'<path d="M10.3 21a2 2 0 0 0 3.4 0"/><path d="M3.3 15.3a1 1 0 0 0-.7 1.7c.6.6 1.4 1 2.4 1h14c1 0 1.8-.4 2.4-1a1 1 0 0 0-.7-1.7C19.2 14.3 18 12.3 18 8A6 6 0 0 0 6 8c0 4.3-1.2 6.3-2.7 7.3z"/>',
+ droplets:'<path d="M7 16.3c2.2 0 4-1.8 4-4.1 0-2.4-2-4.5-3.5-6C6.4 5 5.4 3.7 5 2.5c-.4 1.2-1.4 2.5-2.5 3.7C1 7.7-.9 9.8 1 12.2c1.5 1.9 3.8 4.1 6 4.1z" transform="translate(2 1) scale(.92)"/><path d="M12.6 19.6A2 2 0 1 0 14.6 17.6c.4.9.8 1.7 1.4 2.4a6.7 6.7 0 1 0 4.7-7.3"/>',
+ lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+ grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+ pencil:'<path d="M21.2 6.8a2.5 2.5 0 1 0-3.5-3.5L3 18v3h3z"/><path d="m15 5 4 4"/>',
+ ear:'<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>',
+ chevL:'<path d="m15 18-6-6 6-6"/>', chevR:'<path d="m9 18 6-6-6-6"/>',
+ volume:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/>',
+ play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+ square:'<rect width="18" height="18" x="3" y="3" rx="2"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22"/><path d="M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0z"/>',
+ rotate:'<path d="M3 12a9 9 0 1 0 9-9 9.7 9.7 0 0 0-6.7 2.8L3 8"/><path d="M3 3v5h5"/>',
+ home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+ sparkles:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+ leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>'
+};
+function icon(name,size,style,filled){
+  size=size||20;
+  return '<svg class="icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(filled?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'+(style?' style="'+style+'"':"")+'>'+(ICON_PATHS[name]||"")+'</svg>';
+}
+function starsRow(filled,size){
+  size=size||20; var out='<span class="stars-row" aria-label="'+filled+' of 3 stars">';
+  for(var i=0;i<3;i++) out+='<span style="color:'+(i<filled?"#f59e0b":"#e9dfba")+'">'+icon("star",size,null,true)+'</span>';
+  return out+"</span>";
+}
+function starMeanings(){
+  function row(n){var s="";for(var i=0;i<n;i++)s+='<span style="color:#fbbf24">'+icon("star",18,null,true)+'</span>';return '<span style="display:flex;flex-shrink:0;gap:2px;padding-top:2px">'+s+"</span>";}
+  return '<ul class="star-meanings">'
+   +'<li>'+row(1)+'<span><strong style="color:var(--text)">1 star</strong> — you finished the book or quiz. Well done for trying!</span></li>'
+   +'<li>'+row(2)+'<span><strong style="color:var(--text)">2 stars</strong> — great! For a book: you listened to most pages. For a quiz: you got most answers right.</span></li>'
+   +'<li>'+row(3)+'<span><strong style="color:var(--text)">3 stars</strong> — amazing! For a book: you listened to EVERY page. For a quiz: every answer right!</span></li></ul>';
+}
+
+/* ---------- cartoon plant artwork (ported from the original) ---------- */
+function plantFace(x,y,s){
+  s=s||1;
+  return '<g transform="translate('+x+" "+y+") scale("+s+')">'
+   +'<circle cx="-11" cy="0" r="3.4" fill="#21374d"/><circle cx="11" cy="0" r="3.4" fill="#21374d"/>'
+   +'<circle cx="-12.2" cy="-1.2" r="1.2" fill="#ffffff"/><circle cx="9.8" cy="-1.2" r="1.2" fill="#ffffff"/>'
+   +'<path d="M -5 5 Q 0 9.5 5 5" stroke="#21374d" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+   +'<ellipse cx="-19" cy="4" rx="5" ry="3.2" fill="#ff9db0" opacity="0.75"/><ellipse cx="19" cy="4" rx="5" ry="3.2" fill="#ff9db0" opacity="0.75"/></g>';
+}
+function flower(x,y,r,petal,center){
+  var out='<g transform="translate('+x+" "+y+')">';
+  [0,72,144,216,288].forEach(function(deg){
+    out+='<ellipse cx="0" cy="'+(-r*0.55)+'" rx="'+(r*0.42)+'" ry="'+(r*0.62)+'" fill="'+petal+'" transform="rotate('+deg+')" stroke="#ffffff" stroke-width="1"/>';
+  });
+  return out+'<circle r="'+(r*0.34)+'" fill="'+center+'"/></g>';
+}
+function plantArt(plant,stage){
+  var t=Math.min(7,Math.max(1,stage));
+  var scale=[0.34,0.48,0.62,0.76,0.87,0.96,1.05][t-1];
+  var sat=0.45+t*0.1, bright=0.9+t*0.022, gloss=((t-1)/6)*0.85;
+  var ground=plant.id==="moon-lotus"?"#bfe3f7":plant.id==="bubble-coral"?"#ffe3ae":"#e9d48a";
+  var out='<svg viewBox="0 0 200 190" style="width:100%;height:100%" aria-hidden="true" focusable="false">';
+  out+='<ellipse cx="100" cy="168" rx="86" ry="15" fill="'+ground+'"/>';
+  if(plant.id==="moon-lotus"){
+    out+='<path d="M 168 18 a 13 13 0 1 0 8 24 a 16 16 0 1 1 -8 -24" fill="#ffd93c" opacity="'+(0.35+gloss*0.6)+'"/>'
+       + '<circle cx="26" cy="30" r="2.4" fill="#6a4fb5" opacity="'+(0.3+gloss*0.6)+'"/><circle cx="44" cy="16" r="1.8" fill="#6a4fb5" opacity="'+(0.3+gloss*0.6)+'"/>';
+  }
+  if(plant.id==="bubble-coral"){
+    for(var i=0;i<Math.max(0,t-2)&&i<5;i++)
+      out+='<circle cx="'+(34+i*34)+'" cy="'+(26+(i%3)*13)+'" r="'+(3.5+(i%2)*2)+'" fill="#aee6ff" opacity="'+(0.45+gloss*0.4)+'" stroke="#ffffff" stroke-width="1"/>';
+  }
+  out+='<g class="animate-plant-sway" style="transform-origin:100px 165px;filter:saturate('+sat+") brightness("+bright+')">'
+     + '<g transform="translate(100 165) scale('+scale+') translate(-100 -165)">';
+  if(plant.id==="sunny"){
+    out+='<path d="M100 165 C 95 135 105 110 100 82" stroke="#3e9b4f" stroke-width="8" fill="none" stroke-linecap="round"/>'
+       + '<ellipse cx="76" cy="128" rx="21" ry="10" fill="#4cb05e" transform="rotate(-28 76 128)"/>'
+       + '<ellipse cx="125" cy="116" rx="21" ry="10" fill="#57b968" transform="rotate(24 125 116)"/>'
+       + '<ellipse cx="74" cy="126" rx="9" ry="3.6" fill="#ffffff" opacity="'+gloss+'" transform="rotate(-28 74 126)"/>';
+    if(t<=4){
+      out+='<circle cx="100" cy="70" r="17" fill="#5da864"/><path d="M100 53 l5 10 l-5 4 l-5 -4 z" fill="#4c9957"/>';
+      if(t>=2) out+=plantFace(100,70,0.85);
+    } else if(t===5){
+      out+='<circle cx="100" cy="68" r="18" fill="#7cc24a"/><path d="M88 58 a13 13 0 0 1 24 0 l-4 8 h-16 z" fill="#ffc93c"/>'+plantFace(100,72,0.85);
+    } else if(t===6){
+      [0,45,90,135,180,225,270,315].forEach(function(d){out+='<ellipse cx="100" cy="46" rx="7.5" ry="13" fill="#ffb703" transform="rotate('+d+' 100 68)"/>';});
+      out+='<circle cx="100" cy="68" r="16.5" fill="#8a5a2b"/>'+plantFace(100,68,0.9);
+    } else {
+      [0,30,60,90,120,150,180,210,240,270,300,330].forEach(function(d){out+='<ellipse cx="100" cy="38" rx="9.5" ry="17" fill="#ffc93c" transform="rotate('+d+' 100 66)" stroke="#f59e0b" stroke-width="1.2"/>';});
+      out+='<ellipse cx="82" cy="40" rx="10" ry="5" fill="#ffffff" opacity="'+gloss+'" transform="rotate(-35 82 40)"/>'
+         + '<circle cx="100" cy="66" r="20" fill="#8a5a2b"/><circle cx="93" cy="59" r="2.2" fill="#6f4520"/><circle cx="107" cy="59" r="2.2" fill="#6f4520"/><circle cx="100" cy="73" r="2.2" fill="#6f4520"/>'
+         + plantFace(100,67,1.05);
+    }
+    out+='<path d="M78 190 L84 156 H116 L122 190 Z" fill="#d97b4f" transform="translate(0 -25)"/>'
+       + '<rect x="74" y="140" width="52" height="11" rx="5" fill="#c4653a"/>'
+       + '<ellipse cx="90" cy="144" rx="8" ry="3" fill="#ffffff" opacity="'+(gloss*0.8)+'"/>';
+  }
+  if(plant.id==="rainbow-mushroom"){
+    out+='<path d="M86 165 L90 108 H110 L114 165 Z" fill="#fff3d6"/><path d="M84 165 h32 l3 12 h-38 z" fill="#8a9a5b" opacity="0.5"/>';
+    if(t>=2) out+=plantFace(100,132,0.95);
+    if(t<=3) out+='<path d="M58 108 a42 34 0 0 1 84 0 z" fill="#e8a2a2"/>';
+    else if(t===4) out+='<path d="M56 108 a44 36 0 0 1 88 0 z" fill="#f2b8c6"/><circle cx="82" cy="86" r="6" fill="#ffffff" opacity="0.85"/><circle cx="114" cy="78" r="4.6" fill="#ffffff" opacity="0.85"/>';
+    else out+='<path d="M54 108 a46 38 0 0 1 92 0 z" fill="#ff5d5d"/><path d="M64 96 a38 30 0 0 1 72 0 z" fill="#ff9f43"/>'
+       + '<path d="M74 88 a29 22 0 0 1 52 0 z" fill="#ffd93c"/><path d="M83 82 a20 15 0 0 1 34 0 z" fill="#7ed957"/>'
+       + '<path d="M91 78 a12 9 0 0 1 18 0 z" fill="#54c8f0"/><circle cx="72" cy="98" r="5" fill="#ffffff" opacity="0.9"/>'
+       + '<circle cx="126" cy="94" r="4" fill="#ffffff" opacity="0.9"/>'
+       + '<path d="M66 88 a40 32 0 0 1 20 -14" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" opacity="'+gloss+'"/>';
+    if(t>=5) out+=flower(66,160,9,"#ff8fab","#ffd93c");
+    if(t>=6) out+=flower(136,162,10,"#cdb4ff","#ffd93c");
+    if(t>=7) out+=flower(100,52,11,"#ff8fab","#fff3b0");
+    out+='<path d="M60 168 q4 -10 8 0 M132 168 q4 -10 8 0" stroke="#4cb05e" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  }
+  if(plant.id==="star-cactus"){
+    out+='<rect x="84" y="78" width="32" height="88" rx="16" fill="#3e9b4f"/>'
+       + '<path d="M94 84 v76 M106 84 v76" stroke="#2f7d3b" stroke-width="3" opacity="0.5"/>';
+    if(t>=3) out+='<path d="M86 118 q-16 -2 -15 -18" stroke="#3e9b4f" stroke-width="11" fill="none" stroke-linecap="round"/>';
+    if(t>=4) out+='<path d="M114 108 q16 -2 15 -18" stroke="#3e9b4f" stroke-width="11" fill="none" stroke-linecap="round"/>';
+    out+='<ellipse cx="93" cy="100" rx="4.5" ry="16" fill="#ffffff" opacity="'+(gloss*0.75)+'"/>';
+    if(t>=2) out+=plantFace(100,128,0.95);
+    if(t===5) out+='<circle cx="100" cy="72" r="8" fill="#ff8fab"/>';
+    if(t===6) out+=flower(100,68,13,"#ff8fab","#ffd93c");
+    if(t>=7) out+='<path d="M100 44 l5.5 11 12 1.7 -8.7 8.5 2 12 -10.8 -5.7 -10.8 5.7 2 -12 -8.7 -8.5 12 -1.7 z" fill="#ff6b9d" stroke="#ffffff" stroke-width="2"/>'
+       + '<circle cx="100" cy="66" r="6" fill="#ffd93c"/>'+flower(70,96,8,"#ffd93c","#ff8fab")+flower(130,86,8,"#ffd93c","#ff8fab");
+    out+='<path d="M74 190 L80 160 H120 L126 190 Z" fill="#e2725b" transform="translate(0 -24)"/>'
+       + '<rect x="70" y="144" width="60" height="11" rx="5" fill="#c65a45"/>'
+       + '<ellipse cx="86" cy="148" rx="9" ry="3" fill="#ffffff" opacity="'+(gloss*0.8)+'"/>';
+  }
+  if(plant.id==="moon-lotus"){
+    out+='<ellipse cx="58" cy="158" rx="26" ry="9" fill="#4cb05e"/><ellipse cx="146" cy="162" rx="30" ry="10" fill="#57b968"/>'
+       + '<path d="M146 152 l6 8 -12 2 z" fill="#eafaf0" opacity="0.7"/>';
+    if(t>=3) out+='<ellipse cx="100" cy="166" rx="20" ry="7" fill="#3e9b4f"/>';
+    out+='<ellipse cx="52" cy="155" rx="8" ry="2.6" fill="#ffffff" opacity="'+(gloss*0.8)+'" transform="rotate(-14 52 155)"/>';
+    if(t<=4){
+      out+='<path d="M100 158 C 88 140 90 118 100 104 C 110 118 112 140 100 158 Z" fill="'+(t<=2?"#7cc24a":"#9d7bde")+'"/>';
+      if(t>=3) out+='<path d="M86 148 C 92 134 98 128 100 126 C 102 128 108 134 114 148 C 108 156 92 156 86 148Z" fill="#b79ced"/>';
+      if(t>=2) out+=plantFace(100,140,0.8);
+    } else if(t===5){
+      out+='<path d="M100 160 C 86 138 88 112 100 96 C 112 112 114 138 100 160Z" fill="#b388ff"/>'
+         + '<path d="M84 150 C 88 132 94 124 100 122 C 106 124 112 132 116 150 C 110 158 90 158 84 150Z" fill="#ce9eff"/>'+plantFace(100,140,0.85);
+    } else if(t===6){
+      out+='<path d="M78 148 C 84 124 94 112 100 110 C 106 112 116 124 122 148 C 112 160 88 160 78 148Z" fill="#d291ff"/>'
+         + '<path d="M88 150 C 92 132 97 124 100 122 C 103 124 108 132 112 150 C 106 157 94 157 88 150Z" fill="#f3a8ff"/>'
+         + '<ellipse cx="100" cy="140" rx="7" ry="9" fill="#ffd93c"/>'+plantFace(100,143,0.8);
+    } else {
+      out+='<path d="M64 146 C 72 116 88 100 100 96 C 112 100 128 116 136 146 C 122 162 78 162 64 146Z" fill="#b388ff"/>'
+         + '<path d="M76 150 C 82 126 92 114 100 112 C 108 114 118 126 124 150 C 114 161 86 161 76 150Z" fill="#e599f7"/>'
+         + '<path d="M88 152 C 92 134 97 126 100 124 C 103 126 108 134 112 152 C 106 159 94 159 88 152Z" fill="#ffc2e2"/>'
+         + '<ellipse cx="84" cy="122" rx="9" ry="4" fill="#ffffff" opacity="'+gloss+'" transform="rotate(-30 84 122)"/>'
+         + '<ellipse cx="100" cy="140" rx="8" ry="10" fill="#ffd93c"/>'+plantFace(100,143,0.85);
+    }
+  }
+  if(plant.id==="bubble-coral"){
+    out+='<path d="M100 168 v-52" stroke="#ff7d9c" stroke-width="13" stroke-linecap="round"/>'
+       + '<path d="M100 138 q-24 -6 -28 -30" stroke="#ff8fab" stroke-width="11" fill="none" stroke-linecap="round"/>'
+       + '<path d="M100 128 q24 -8 27 -32" stroke="#ffa4c0" stroke-width="11" fill="none" stroke-linecap="round"/>';
+    if(t>=4) out+='<path d="M100 152 q-14 -2 -18 -16" stroke="#ffb3c9" stroke-width="9" fill="none" stroke-linecap="round"/>'
+       + '<path d="M100 148 q14 -4 17 -18" stroke="#ff8fab" stroke-width="9" fill="none" stroke-linecap="round"/>';
+    out+='<circle cx="72" cy="104" r="4" fill="#ffd93c" opacity="'+(t>=5?1:0.35)+'"/>'
+       + '<circle cx="128" cy="92" r="4" fill="#ffd93c" opacity="'+(t>=5?1:0.35)+'"/>'
+       + '<circle cx="100" cy="112" r="4.4" fill="#ffffff" opacity="'+gloss+'"/>';
+    if(t>=2) out+=plantFace(100,146,0.9);
+    if(t===5) out+=flower(100,104,10,"#ffd93c","#ff6b9d");
+    if(t===6) out+=flower(100,100,14,"#ffe066","#ff6b9d")+flower(70,128,9,"#ffc2e2","#ffd93c");
+    if(t>=7) out+=flower(100,96,18,"#ffe066","#ff6b9d")+flower(66,122,11,"#ffc2e2","#ffd93c")+flower(134,118,11,"#ffc2e2","#ffd93c")
+       + '<circle cx="158" cy="140" r="6" fill="#fff6f9" stroke="#ffd6e7" stroke-width="2"/><circle cx="156" cy="138" r="2" fill="#ffffff"/>';
+    out+='<path d="M58 172 q10 -8 20 0 q10 -8 20 0 q10 -8 20 0 q10 -8 20 0" stroke="#f4a259" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>';
+  }
+
+  if(plant.id==="golden-rose"){
+    out+='<path d="M100 168 C 96 140 104 118 100 96" stroke="#3e9b4f" stroke-width="7" fill="none" stroke-linecap="round"/>'
+       + '<ellipse cx="78" cy="140" rx="19" ry="9" fill="#4cb05e" transform="rotate(-26 78 140)"/>'
+       + '<ellipse cx="124" cy="128" rx="19" ry="9" fill="#57b968" transform="rotate(22 124 128)"/>'
+       + '<path d="M96 150 l-8 -4 l3 9 z M104 132 l8 -4 l-3 9 z" fill="#2f7d3b"/>'
+       + '<ellipse cx="76" cy="138" rx="8" ry="3.2" fill="#ffffff" opacity="'+gloss+'" transform="rotate(-26 76 138)"/>';
+    if(t<=4){
+      out+='<circle cx="100" cy="84" r="15" fill="#7cc24a"/><path d="M100 69 l4.5 9 l-4.5 3.6 l-4.5 -3.6 z" fill="#5da864"/>';
+      if(t>=2) out+=plantFace(100,86,0.8);
+    } else if(t===5){
+      out+='<circle cx="100" cy="80" r="16" fill="#f7c948"/><path d="M88 72 a13 13 0 0 1 24 0 l-4 9 h-16 z" fill="#e8a317"/>'+plantFace(100,84,0.8);
+    } else if(t===6){
+      out+='<circle cx="100" cy="78" r="20" fill="#ffc93c"/><path d="M86 70 a16 16 0 0 1 28 0 a16 16 0 0 1 -28 0" fill="#f7b731"/>'
+         + '<path d="M92 78 a8 8 0 0 1 16 0 a8 8 0 0 1 -16 0" fill="#e8a317"/>'+plantFace(100,80,0.85);
+    } else {
+      [0,60,120,180,240,300].forEach(function(d){out+='<ellipse cx="100" cy="52" rx="10" ry="15" fill="#ffd93c" transform="rotate('+d+' 100 74)" stroke="#e8a317" stroke-width="1.2"/>';});
+      out+='<circle cx="100" cy="74" r="19" fill="#f7b731"/><path d="M88 68 a13 13 0 0 1 24 0 a13 13 0 0 1 -24 0" fill="#e8a317"/>'
+         + '<path d="M94 74 a6.5 6.5 0 0 1 12 0 a6.5 6.5 0 0 1 -12 0" fill="#c77400"/>'
+         + '<ellipse cx="84" cy="58" rx="9" ry="4.5" fill="#ffffff" opacity="'+gloss+'" transform="rotate(-32 84 58)"/>'
+         + plantFace(100,76,0.95)
+         + flower(64,158,9,"#ffd93c","#e8a317")+flower(138,160,10,"#ffe066","#e8a317");
+    }
+    out+='<path d="M76 190 L82 158 H118 L124 190 Z" fill="#b8860b" transform="translate(0 -24)"/>'
+       + '<rect x="72" y="142" width="56" height="11" rx="5" fill="#96690a"/>'
+       + '<ellipse cx="88" cy="146" rx="8" ry="3" fill="#ffffff" opacity="'+(gloss*0.8)+'"/>';
+  }
+  if(plant.id==="starry-sky"){
+    out+='<path d="M100 168 C 97 142 103 122 100 104" stroke="#5b8c5a" stroke-width="6" fill="none" stroke-linecap="round"/>'
+       + '<path d="M100 140 q-22 -4 -30 -24 M100 132 q22 -6 30 -26 M100 152 q-16 -2 -22 -16 M100 148 q16 -4 22 -18" stroke="#6aa84f" stroke-width="5" fill="none" stroke-linecap="round"/>'
+       + '<ellipse cx="80" cy="150" rx="16" ry="8" fill="#7cc24a" transform="rotate(-22 80 150)"/>'
+       + '<ellipse cx="122" cy="144" rx="16" ry="8" fill="#8fd14f" transform="rotate(20 122 144)"/>';
+    function starF(x,y,r,fill){return '<path d="M'+x+' '+(y-r)+' l'+(r*0.32)+' '+(r*0.68)+' l'+(r*0.72)+' '+(r*0.1)+' l-'+(r*0.52)+' '+(r*0.5)+' l'+(r*0.13)+' '+(r*0.72)+' l-'+(r*0.65)+' -'+(r*0.35)+' l-'+(r*0.65)+' '+(r*0.35)+' l'+(r*0.13)+' -'+(r*0.72)+' l-'+(r*0.52)+' -'+(r*0.5)+' l'+(r*0.72)+' -'+(r*0.1)+' z" fill="'+fill+'" stroke="#ffffff" stroke-width="1.4"/>';}
+    if(t<=4){
+      out+='<circle cx="100" cy="92" r="14" fill="#9d7bde"/>';
+      if(t>=3) out+='<circle cx="70" cy="112" r="8" fill="#b79ced"/><circle cx="130" cy="102" r="8" fill="#b79ced"/>';
+      if(t>=2) out+=plantFace(100,94,0.78);
+    } else if(t===5){
+      out+=starF(100,88,17,"#cdb4ff")+starF(68,112,10,"#e0c3fc")+starF(132,102,10,"#e0c3fc")+plantFace(100,90,0.75);
+    } else if(t===6){
+      out+=starF(100,82,21,"#b79ced")+starF(64,108,13,"#ffc2e2")+starF(136,98,13,"#a0e7ff")+starF(78,132,10,"#ffe066")+plantFace(100,84,0.82);
+    } else {
+      out+=starF(100,74,26,"#9d7bde")+starF(58,102,16,"#ffc2e2")+starF(142,92,16,"#a0e7ff")
+         + starF(72,132,12,"#ffe066")+starF(130,128,12,"#b9fbc0")+starF(100,118,11,"#ffd6e0")
+         + '<circle cx="100" cy="74" r="7" fill="#ffd93c"/>'+plantFace(100,76,0.9)
+         + '<circle cx="40" cy="60" r="2.6" fill="#7c5cbf" opacity="'+(0.4+gloss*0.6)+'"/><circle cx="162" cy="52" r="2.2" fill="#7c5cbf" opacity="'+(0.4+gloss*0.6)+'"/><circle cx="150" cy="140" r="2.4" fill="#e8a317" opacity="'+(0.4+gloss*0.6)+'"/>';
+    }
+    out+='<path d="M76 190 L82 158 H118 L124 190 Z" fill="#7c5cbf" transform="translate(0 -24)"/>'
+       + '<rect x="72" y="142" width="56" height="11" rx="5" fill="#63489e"/>'
+       + '<ellipse cx="88" cy="146" rx="8" ry="3" fill="#ffffff" opacity="'+(gloss*0.8)+'"/>';
+  }
+  out+="</g></g>";
+  if(t>=7) out+='<g fill="#ffb703"><path d="M28 40 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/>'
+    + '<path d="M168 58 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M156 22 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/></g>';
+  return out+"</svg>";
+}
+function plantVisual(plant,stage,big){
+  return '<div class="plant-visual" style="background:linear-gradient(180deg,#FFF8DC 0%,'+plant.soft+' 78%,#E9D48A 100%);min-height:'+(big?240:150)+'px" role="img" aria-label="'+esc(plant.name)+", growth stage "+stage+" of 7: "+esc(GROWTH_STAGES[stage-1].en)+'">'
+    + '<div class="art animate-pop-in" style="max-width:'+(big?300:190)+'px">'+plantArt(plant,stage)+"</div>"
+    + '<span class="stage-chip" style="color:'+plant.color+'">'+icon("leaf",13)+" Stage "+stage+"/7 · "+esc(GROWTH_STAGES[stage-1].en)+"</span></div>";
+}
+
+/* ---------- audio player (one shared element, original recordings) ---------- */
+var playerEl = document.getElementById("player");
+var playingSrc = null, onEndedCb = null;
+playerEl.addEventListener("play",function(){ playingSrc = playerEl.src; refreshPlayButtons(); });
+playerEl.addEventListener("pause",function(){ playingSrc = null; refreshPlayButtons(); });
+playerEl.addEventListener("ended",function(){ playingSrc = null; refreshPlayButtons(); if(onEndedCb) onEndedCb(); });
+function playAudio(src){
+  if(!src) return;
+  if(playingSrc && playingSrc.endsWith(src) && !playerEl.paused){ playerEl.pause(); return; }
+  playerEl.src = src;
+  var p = playerEl.play(); if(p && p.catch) p.catch(function(){});
+}
+function stopAudio(){ playerEl.pause(); playingSrc = null; }
+function isPlaying(src){ return !!playingSrc && playingSrc.endsWith(src.split("/").pop()); }
+function refreshPlayButtons(){
+  var b = document.getElementById("listenBtn");
+  if(b && view.kind==="reader" && !reader.finished)
+    b.innerHTML = icon("volume",28) + (isPlaying(pageAudio(reader.book,reader.page)) ? "Playing…" : "Listen");
+}
+
+/* ---------- view state ---------- */
+var view = {kind:"shelf"};
+var modal = null; /* "stars" | "parents" */
+var parents = {passed:false,gate:null,gateError:false,confirmReset:false};
+var reader = null, quiz = null, gardenUI = {showChooser:false,pendingPlant:null,notice:"",justWatered:false,viewPlant:null};
+
+function render(){
+  var app = document.getElementById("app");
+  var html = "";
+  if(view.kind==="shelf") html = shelfHTML();
+  else if(view.kind==="reader") html = readerHTML();
+  else if(view.kind==="quiz") html = quizHTML();
+  else if(view.kind==="garden") html = gardenHTML();
+  else if(view.kind==="stickers") html = stickersHTML();
+  else if(view.kind==="report") html = reportHTML();
+  if(modal==="stars") html += starsModalHTML();
+  if(modal==="parents") html += parentsModalHTML();
+  app.innerHTML = html;
+}
+function go(kind){ stopAudio(); onEndedCb=null; view={kind:kind}; render(); window.scrollTo(0,0); }
+function backHeader(title,color){
+  return '<header class="backhead"><button type="button" class="backbtn" data-action="go-shelf" aria-label="Back to the bookshelf">'
+    + icon("chevL",22) + ' Books</button><h1 class="font-display"'+(color?' style="color:'+color+'"':"")+">"+esc(title)
+    + '</h1><span style="width:92px" aria-hidden="true"></span></header>';
+}
+
+/* ---------- shelf ---------- */
+function shelfHTML(){
+  var total = S.totalStars;
+  var next = null;
+  MILESTONES.forEach(function(m){ if(!next && total < m.stars) next = m; });
+  var plant = S.garden.plantId ? plantById(S.garden.plantId) : null;
+  var task1Claimed = claimedToday("task-read");
+  var out = '<main class="wrap">';
+  out += '<header><div class="header-card">'
+    + '<img src="assets/wordsprout-header.webp" alt="A green sprout with a small flower growing out of an open storybook, a stack of colourful books, a smiling sun and a terracotta watering can">'
+    + '<div class="header-row"><div><h1 class="wordmark font-display">Word<span style="color:#2F7D3B">Sprout</span>'
+    + icon("sprout",26,"color:#2F7D3B;margin:0 0 12px 4px") + '</h1>'
+    + '<p class="tagline">Little stories that help you grow · Phonics Stage 1–4</p></div>'
+    + '<div class="header-btns">'
+    + '<button type="button" class="pill stars-pill" data-action="go-stickers" aria-label="You have '+total+' stars in total. See your sticker collection."><span style="color:#fbbf24">'+icon("star",20,null,true)+"</span>"+total+"</button>"
+    + '<button type="button" class="pill help-pill" data-action="open-stars" aria-label="How do stars work? Open the star guide"><span style="color:#f59e0b">'+icon("help",18)+"</span>How do stars work?</button>"
+    + '<button type="button" class="pill parents-pill" data-action="open-parents">'+icon("shield",18)+"Parents</button>"
+    + "</div></div></div>"
+    + '<p class="total-note">Total stars from books + quizzes'+(next ? " · "+(next.stars-total)+" more to the next sticker!" : " · All stickers earned!")+"</p></header>";
+
+  if(!plant){
+    out += '<button type="button" class="banner banner-green" data-action="go-garden" aria-label="Open My Garden and choose a plant friend">'
+      + icon("sprout",30) + '<span><span class="t font-display">My Garden is waiting!</span>'
+      + '<span class="s">Choose a plant friend, finish daily tasks and water it every day.</span></span></button>';
+  } else if(!task1Claimed){
+    out += '<button type="button" class="banner banner-amber" data-action="go-garden" role="alert" aria-label="Reminder: today\'s daily task is not finished yet. '+esc(plant.name)+' is thirsty.">'
+      + icon("bell",28) + '<span><span class="t font-display">Reminder: '+esc(plant.name)+' is thirsty!</span>'
+      + '<span class="s">Today\'s task is not finished yet — read a book, then water your plant in My Garden.</span></span></button>';
+  } else {
+    out += '<div class="garden-journal"><div class="tape" aria-hidden="true"></div><div class="inner">'
+      + icon("droplets",26) + "<p>You watered "+esc(plant.name)+" today — great job! Come back tomorrow for the next task.</p></div></div>";
+  }
+
+  var earnedStickers = MILESTONES.filter(function(m){return total>=m.stars;}).length;
+  out += '<nav class="navgrid" aria-label="More activities">'
+    + '<button type="button" class="navcard" data-action="go-garden" aria-label="Open My Garden: grow a plant with daily tasks">'
+    + '<img src="assets/nav-garden.webp" alt=""><span class="t font-display">My Garden</span><span class="s">'
+    + (plant ? esc(plant.short)+" · Stage "+plantStage(S.garden.totalWaterings)+"/7" : "Grow a plant · Daily tasks") + "</span></button>"
+    + '<button type="button" class="navcard" data-action="go-stickers" aria-label="Open your sticker collection">'
+    + '<img src="assets/nav-stickers.webp" alt=""><span class="t font-display">Stickers</span><span class="s">'+earnedStickers+'/10 earned · Shiny rewards</span></button>'
+    + '<button type="button" class="navcard" data-action="go-report" aria-label="Open the report card with book progress and quiz results">'
+    + '<img src="assets/nav-report.webp" alt=""><span class="t font-display">Report Card</span><span class="s">Books, stars &amp; quiz scores</span></button></nav>';
+
+  [1,2,3,4].forEach(function(stage){
+    var meta = STAGE_META[stage], locked = stageLocked(stage);
+    var books = BOOKS.filter(function(b){return b.stage===stage;});
+    var classic = books.filter(function(b){return b.classic;})[0];
+    var coreBooks = books.filter(function(b){return !b.classic;});
+    var spellBest = quizBest(stage,"spelling"), listenBest = quizBest(stage,"listening"), storyBest = quizBest(stage,"story");
+    out += '<section class="stage" aria-label="Stage '+stage+": "+esc(meta.name)+'">'
+      + '<div class="stage-head"><div><h2 class="font-display" style="color:'+meta.color+'">Stage '+stage+" · "+esc(meta.name)+"</h2>"
+      + "<p>"+esc(coreBooks[0].focus)+"</p></div>"
+      + '<span class="stage-pic'+(locked?" locked":"")+'" role="img" aria-label="Stage '+stage+(locked?" is locked":" is open")+'"><img src="assets/stage-pic.webp" alt="">'
+      + (locked ? '<span class="lockbadge" style="color:'+meta.color+'">'+icon("lock",14)+"</span>" : "") + "</span></div>";
+    if(classic){
+      var cStars = S.progress[classic.id] ? S.progress[classic.id].stars : 0;
+      out += '<div class="classic-card"><button type="button" class="classic-btn" data-action="'+(locked?"locked":"open-book")+'" data-id="'+classic.id+'" aria-label="'+(locked?esc(classic.title)+" (locked)":"Read the classic story "+esc(classic.title))+'">'
+        + '<span class="classic-cover" style="aspect-ratio:'+classic.aspect+'" role="img" aria-label="Cover picture from '+esc(classic.title)+'">'
+        + '<img src="'+panelSrc(classic,0)+'" alt="" loading="lazy">'
+        + (locked ? '<span class="lockveil"><span style="color:'+meta.color+'">'+icon("lock",26)+"</span></span>" : "")
+        + '</span><span class="classic-meta"><span class="classic-tag" style="background:'+meta.color+'">'+icon("sparkles",13)+"Classic Story</span>"
+        + '<span class="font-display" style="font-size:1.375rem;font-weight:700;line-height:1.25">'+esc(classic.title)+"</span>"
+        + '<span style="font-size:.8125rem;font-weight:700;color:var(--dim)">'+icon("grid",13)+" "+classic.pages.length+' pictures · a longer tale to enjoy</span>'
+        + starsRow(cStars,17) + "</span></button></div>";
+    }
+    out += '<div class="bookgrid">';
+    coreBooks.forEach(function(book){
+      var stars = S.progress[book.id] ? S.progress[book.id].stars : 0;
+      out += '<div class="bookcard"><button type="button" class="bookbtn" data-action="'+(locked?"locked":"open-book")+'" data-id="'+book.id+'" aria-label="'+(locked?esc(book.title)+" (locked)":"Read "+esc(book.title))+'">'
+        + '<span class="cover" style="display:block;aspect-ratio:'+book.aspect+'" role="img" aria-label="Cover picture from '+esc(book.title)+'">'
+        + '<img src="'+panelSrc(book,0)+'" alt="" loading="lazy">'
+        + (locked ? '<span class="lockveil"><span style="color:'+meta.color+'">'+icon("lock",26)+"</span></span>" : "")
+        + '</span><span class="bookmeta"><span class="t font-display">'+esc(book.title)+'</span>'
+        + '<span class="s">'+icon("grid",13)+" "+book.pages.length+' pictures</span></span></button>'
+        + '<span class="bookstars">'+starsRow(stars,17)+"</span></div>";
+    });
+    out += '</div><div class="quizgrid">'
+      + '<button type="button" class="quizbtn" style="background:'+meta.color+';color:#fff" data-action="'+(locked?"locked":"open-quiz")+'" data-stage="'+stage+'" data-kind="spelling" aria-label="Stage '+stage+' spelling quiz'+(locked?" (locked)":"")+'">'
+      + icon(locked?"lock":"pencil",26) + '<span><span class="t font-display">Spell It!</span><span class="s">'
+      + (spellBest ? "Best: "+spellBest.best+"/"+spellBest.total : "Build the word") + "</span></span></button>"
+      + '<button type="button" class="quizbtn" style="background:var(--surface)" data-action="'+(locked?"locked":"open-quiz")+'" data-stage="'+stage+'" data-kind="listening" aria-label="Stage '+stage+' listening quiz'+(locked?" (locked)":"")+'">'
+      + '<span style="color:'+meta.color+'">'+icon(locked?"lock":"ear",26)+'</span><span><span class="t font-display" style="color:'+meta.color+'">Listen &amp; Pick</span>'
+      + '<span class="s" style="color:var(--dim);opacity:1">'+(listenBest ? "Best: "+listenBest.best+"/"+listenBest.total : "Hear the word")+"</span></span></button>"
+      + '<button type="button" class="quizbtn" style="background:#FFF3D6" data-action="'+(locked?"locked":"open-quiz")+'" data-stage="'+stage+'" data-kind="story" aria-label="Stage '+stage+' story quiz'+(locked?" (locked)":"")+'">'
+      + '<span style="color:'+meta.color+'">'+icon(locked?"lock":"book",26)+'</span><span><span class="t font-display" style="color:'+meta.color+'">Story Quiz</span>'
+      + '<span class="s" style="color:var(--dim);opacity:1">'+(storyBest ? "Best: "+storyBest.best+"/"+storyBest.total : "About the stories")+"</span></span></button>"
+      + "</div></section>";
+  });
+  out += '<p class="shelf-foot">Stage 1 is free. A parent can unlock Stages 2–4 in Parents.</p></main>';
+  return out;
+}
+function starsModalHTML(){
+  return '<div class="overlay" role="dialog" aria-modal="true" aria-label="How do stars work?"><div class="sheet">'
+    + '<div class="sheet-head"><h2 class="font-display"><span style="color:#fbbf24">'+icon("star",24,null,true)+'</span>How do stars work?</h2>'
+    + '<button type="button" class="closebtn" data-action="close-modal" aria-label="Close the star guide">'+icon("x",22)+"</button></div>"
+    + starMeanings()
+    + '<p style="margin:12px 0 0;font-size:15px;font-weight:600;color:var(--dim)">Every star from books AND quizzes is added to your total at the top of the bookshelf. Every 20 stars earns a shiny sticker — collect all 10, up to 200 stars!</p>'
+    + '<p style="margin:8px 0 0;font-size:15px;font-weight:600;color:var(--dim)">Stars also unlock special plants in My Garden: the Golden Rose at 100 stars and the Starry Sky Flowers at 200 stars!</p>'
+    + '<button type="button" data-action="close-modal" style="margin-top:16px;width:100%;border-radius:999px;background:#fbbf24;padding:12px 20px;font-size:18px;font-weight:800;color:#21374d;box-shadow:0 1px 3px rgba(90,70,0,.15)">Got it!</button>'
+    + "</div></div>";
+}
+
+/* ---------- reader ---------- */
+function openBook(id){
+  var book = bookById(id); if(!book) return;
+  reader = {book:book,page:0,autoPlay:false,heard:{},finished:false,saved:false};
+  view = {kind:"reader"};
+  onEndedCb = readerAudioEnded;
+  render(); window.scrollTo(0,0);
+}
+function readerStars(){
+  var n = Object.keys(reader.heard).length;
+  return n>=reader.book.pages.length ? 3 : n>=3 ? 2 : 1;
+}
+function readerAudioEnded(){
+  if(view.kind!=="reader" || !reader || !reader.autoPlay || reader.finished) return;
+  if(reader.page >= reader.book.pages.length-1){ reader.autoPlay=false; finishBook(); }
+  else { reader.page++; render(); autoPlayCurrent(); }
+}
+function autoPlayCurrent(){
+  if(!reader || !reader.autoPlay || reader.finished) return;
+  reader.heard[reader.page]=true;
+  var src = pageAudio(reader.book,reader.page);
+  setTimeout(function(){ if(reader && reader.autoPlay && !reader.finished) playAudio(src); },250);
+}
+function finishBook(){
+  reader.autoPlay=false; stopAudio(); reader.finished=true;
+  var stars = readerStars();
+  if(!reader.saved){
+    reader.saved=true;
+    var prev = S.progress[reader.book.id];
+    S.progress[reader.book.id] = {stars:Math.max(prev?prev.stars:0,stars), finishedAt:new Date().toISOString()};
+    S.totalStars += stars; /* re-reads count too */
+    save();
+  }
+  render(); window.scrollTo(0,0);
+}
+function readerHTML(){
+  var book = reader.book, meta = STAGE_META[book.stage];
+  if(reader.finished){
+    var stars = readerStars();
+    var msg = stars===3 ? "You listened to every page — superstar reading!"
+      : stars===2 ? "You listened to most pages. Listen to them all next time for 3 stars!"
+      : "You finished the book! Tap Listen on every page next time to earn more stars.";
+    return '<main class="wrap center-page"><span style="color:'+meta.color+'">'+icon("trophy",64)+"</span>"
+      + '<h1 class="font-display">Well done!</h1><p class="sub">You finished “'+esc(book.title)+'”.</p>'
+      + '<div class="animate-pop-in" style="margin-top:24px">'+starsRow(stars,52)+"</div>"
+      + '<p style="margin:12px 0 0;max-width:24rem;font-size:16px;font-weight:700;color:var(--dim)">'+msg+"</p>"
+      + '<p style="margin:4px 0 0;font-size:14px;font-weight:700;color:var(--dim)">These stars are added to your total — every 20 stars earns a shiny sticker!</p>'
+      + '<div class="stack-btns"><button type="button" data-action="read-again" style="background:'+meta.color+';color:#fff">'+icon("rotate",22)+"Read again</button>"
+      + '<button type="button" data-action="go-shelf" style="background:var(--surface);box-shadow:0 1px 3px rgba(90,70,0,.10)">'+icon("home",22)+"More books</button></div></main>";
+  }
+  var page = reader.page, isLast = page===book.pages.length-1;
+  var out = '<main class="wrap reader-wrap" style="display:flex;flex-direction:column">'
+    + '<header class="backhead"><button type="button" class="backbtn" data-action="go-shelf" aria-label="Back to the bookshelf">'+icon("chevL",22)+" Books</button>"
+    + '<h1 class="font-display" style="color:'+meta.color+'">'+esc(book.title)+"</h1>"
+    + '<span class="pagebadge" style="background:#FFF3D6;color:'+meta.color+'">'+(page+1)+" / "+book.pages.length+"</span></header>"
+    + '<div class="reader-card"><div class="panel animate-pop-in" style="aspect-ratio:'+book.aspect+';--ar:'+book.aspect+'" role="img" aria-label="Picture '+(page+1)+" of "+book.pages.length+" from "+esc(book.title)+'">'
+    + '<img src="'+panelSrc(book,page)+'" alt=""><span class="num font-display">'+(page+1)+"</span></div>"
+    + '<div class="sentence-box"><p class="sentence font-display">'+esc(book.pages[page])+"</p>"
+    + '<div class="listen-row"><button type="button" id="listenBtn" class="bigbtn" data-action="listen" style="background:'+meta.color+'" aria-label="Listen to this sentence: '+esc(book.pages[page])+'">'
+    + icon("volume",28)+(isPlaying(pageAudio(book,page))?"Playing…":"Listen")+"</button>"
+    + '<button type="button" class="bigbtn" data-action="toggle-auto" style="background:'+(reader.autoPlay?"#ef4444":"#2F7D3B")+'" aria-label="'+(reader.autoPlay?"Stop auto play":"Auto play "+esc(book.title)+": hear every sentence and turn the pages automatically")+'" aria-pressed="'+reader.autoPlay+'">'
+    + icon(reader.autoPlay?"square":"play",24,null,true)+(reader.autoPlay?"Stop":"Auto Play")+"</button></div>"
+    + '<p class="hint" role="status">'+(reader.autoPlay
+        ? "Auto Play is on: sit back, listen, and the pages turn by themselves!"
+        : "Tap Listen to hear the sentence, or Auto Play to hear the whole book.")+"</p></div></div>"
+    + '<nav class="readernav" aria-label="Turn the page">'
+    + '<button type="button" class="navbtn" data-action="prev-page" style="background:var(--surface)"'+(page===0?" disabled":"")+' aria-label="Previous page">'+icon("chevL",24)+"Back</button>"
+    + (isLast
+      ? '<button type="button" class="navbtn finishbtn" data-action="finish-book">'+icon("star",24,null,true)+"Finish!</button>"
+      : '<button type="button" class="navbtn" data-action="next-page" style="background:'+meta.color+';color:#fff" aria-label="Next page">Next'+icon("chevR",24)+"</button>")
+    + "</nav>"
+    + '<div class="pagenums" role="group" aria-label="Choose a picture">';
+  book.pages.forEach(function(_,i){
+    out += '<button type="button" class="pagenum font-display" data-action="goto-page" data-page="'+i+'" style="background:'+(i===page?meta.color:"var(--surface)")+";color:"+(i===page?"#fff":meta.color)+'" aria-label="Go to picture '+(i+1)+'"'+(i===page?' aria-current="true"':"")+">"+(i+1)+"</button>";
+  });
+  out += '</div><div class="dots" aria-hidden="true">';
+  book.pages.forEach(function(_,i){
+    out += '<span class="dot" style="width:'+(i===page?26:12)+'px;background:'+(i===page?meta.color:"var(--border)")+'"></span>';
+  });
+  out += "</div></main>";
+  return out;
+}
+
+/* ---------- quizzes ---------- */
+function buildQuestions(stage,kind){
+  if(kind==="story"){
+    return shuffle(STORY_QUESTIONS.filter(function(q){return q.stage===stage;})).slice(0,6).map(function(q){
+      return {word:q.answer,options:shuffle(q.options),tiles:[],question:q.question,bookId:q.bookId,bookTitle:q.bookTitle,panel:q.panel,audio:q.audio};
+    });
+  }
+  if(kind==="listening"){
+    var pool = LISTENING_WORDS[stage]||[];
+    return shuffle(pool).map(function(word){
+      return {word:word,options:shuffle([word].concat(shuffle(pool.filter(function(w){return w!==word;})).slice(0,2))),tiles:[]};
+    });
+  }
+  var extras = "abcdefghijklmnopqrstuvwxyz".split("");
+  return shuffle(SPELLING_WORDS[stage]||[]).map(function(word){
+    var extra = shuffle(extras.filter(function(c){return word.indexOf(c)<0;})).slice(0,2);
+    return {word:word,options:[],tiles:shuffle(word.split("").concat(extra))};
+  });
+}
+function openQuiz(stage,kind){
+  quiz = {stage:stage,kind:kind,questions:buildQuestions(stage,kind),index:0,score:0,attempts:0,
+          picked:[],pickedTiles:[],usedTiles:{},wrongPick:null,solved:false,done:false,saved:false};
+  view = {kind:"quiz"}; onEndedCb = null;
+  render(); window.scrollTo(0,0); autoPlayWord();
+}
+function autoPlayWord(){
+  if(!quiz || quiz.done || quiz.kind==="story") return;
+  var q = quiz.questions[quiz.index]; if(!q) return;
+  setTimeout(function(){ if(view.kind==="quiz" && quiz && !quiz.done) playAudio(wordAudio(q.word)); },350);
+}
+function quizAdvance(finalScore){
+  stopAudio();
+  if(quiz.index+1 >= quiz.questions.length){
+    quiz.done = true;
+    if(!quiz.saved){
+      quiz.saved = true;
+      var stars = quizStarsFor(finalScore,quiz.questions.length);
+      S.quizHistory.unshift({stage:quiz.stage,kind:quiz.kind,score:finalScore,total:quiz.questions.length,stars:stars,createdAt:new Date().toISOString()});
+      S.quizHistory = S.quizHistory.slice(0,60);
+      S.totalStars += stars;
+      save();
+    }
+  } else {
+    quiz.index++; quiz.attempts=0; quiz.picked=[]; quiz.pickedTiles=[]; quiz.usedTiles={}; quiz.wrongPick=null; quiz.solved=false;
+  }
+  render();
+  if(!quiz.done) autoPlayWord();
+}
+function quizSolve(){
+  var gained = quiz.attempts===0 ? 1 : 0;
+  quiz.score += gained; quiz.solved = true;
+  var finalScore = quiz.score;
+  render();
+  setTimeout(function(){ if(view.kind==="quiz" && quiz) quizAdvance(finalScore); },1100);
+}
+function quizHTML(){
+  var meta = STAGE_META[quiz.stage], total = quiz.questions.length;
+  var title = (quiz.kind==="spelling"?"Spell It!":quiz.kind==="story"?"Story Quiz":"Listen & Pick")+" · Stage "+quiz.stage;
+  if(quiz.done){
+    var stars = quizStarsFor(quiz.score,total);
+    return '<main class="wrap center-page"><span style="color:'+meta.color+'">'+icon("trophy",64)+"</span>"
+      + '<h1 class="font-display">Great playing!</h1>'
+      + '<p style="margin:8px 0 0;font-size:20px;font-weight:800">You got '+quiz.score+" out of "+total+"!</p>"
+      + '<div class="animate-pop-in" style="margin-top:20px">'+starsRow(stars,52)+"</div>"
+      + '<p style="margin:12px 0 0;max-width:24rem;font-size:16px;font-weight:700;color:var(--dim)">'
+      + (stars===3?"Every answer right — 3 stars!":stars===2?"Most answers right — 2 stars!":"You finished the quiz — 1 star! Try again for more.")+"</p>"
+      + '<p style="margin:4px 0 0;font-size:14px;font-weight:700;color:var(--dim)">These stars are added to your total — every 20 stars earns a shiny sticker!</p>'
+      + '<div class="stack-btns"><button type="button" data-action="quiz-again" style="background:'+meta.color+';color:#fff">'+icon("rotate",22)+"Play again</button>"
+      + '<button type="button" data-action="go-shelf" style="background:var(--surface);box-shadow:0 1px 3px rgba(90,70,0,.10)">'+icon("home",22)+"More books</button></div></main>";
+  }
+  var q = quiz.questions[quiz.index];
+  var out = '<main class="wrap" style="display:flex;flex-direction:column;min-height:100vh">'
+    + '<header class="backhead"><button type="button" class="backbtn" data-action="go-shelf" aria-label="Back to the bookshelf">'+icon("chevL",22)+" Books</button>"
+    + '<h1 class="font-display" style="color:'+meta.color+'">'+esc(title)+"</h1>"
+    + '<span class="pagebadge" style="background:#FFF3D6;color:'+meta.color+'">'+(quiz.index+1)+" / "+total+"</span></header>"
+    + (quiz.kind==="story"
+      ? '<div class="story-pic" role="img" aria-label="Picture from '+esc(q.bookTitle)+'"><img src="assets/panels/'+q.bookId+"-p"+(q.panel+1)+'.webp" alt=""></div>'
+        + '<p class="story-from">From “'+esc(q.bookTitle)+'”</p>'
+        + '<p class="story-q font-display">'+esc(q.question)+"</p>"
+        + '<button type="button" class="hear-btn" data-action="quiz-listen" style="background:'+meta.color+'" aria-label="Hear the question">'+icon("volume",22)+"Hear the question</button>"
+      : '<div class="quiz-listen"><button type="button" class="round" data-action="quiz-listen" style="background:'+meta.color+'" aria-label="'+(quiz.kind==="spelling"?"Hear the word to spell":"Hear the word again")+'">'
+        + icon("volume",52)+"</button><p>"+(quiz.kind==="spelling"?"Listen, then build the word!":"Listen, then pick the word you hear!")+"</p></div>");
+  if(quiz.solved){
+    out += '<div class="solved animate-pop-in" role="status"><span class="check">'+icon("check",44)+'</span><p class="font-display">'+esc(q.word)+"! Well done!</p></div>";
+  } else if(quiz.kind==="listening" || quiz.kind==="story"){
+    out += '<div class="options">';
+    q.options.forEach(function(option){
+      out += '<button type="button" class="option font-display'+(quiz.kind==="story"?" option-text":"")+(quiz.wrongPick===option?" animate-wiggle":"")+'" data-action="pick-option" data-word="'+esc(option)+'" aria-label="Choose '+esc(option)+'">'+esc(option)+"</button>";
+    });
+    if(quiz.wrongPick) out += '<p class="feedback" role="status">'+(quiz.kind==="story"?"Oops! Think about the story and try another one.":"Oops! Listen again and try another one.")+"</p>";
+    out += "</div>";
+  } else {
+    out += '<div style="margin:32px auto 0;width:100%;max-width:28rem"><div class="slots" role="group" aria-label="Your word so far">';
+    q.word.split("").forEach(function(_,i){
+      var letter = quiz.picked[i];
+      out += '<button type="button" class="slot font-display" data-action="tap-slot" data-slot="'+i+'"'+(letter===undefined?" disabled":"")
+        + ' style="background:'+(letter!==undefined?meta.color:"var(--surface)")+";color:"+(letter!==undefined?"#fff":"var(--dim)")+'" aria-label="'
+        + (letter!==undefined?"Remove letter "+esc(letter):"Empty letter slot "+(i+1))+'">'+(letter!==undefined?esc(letter):"·")+"</button>";
+    });
+    out += "</div>";
+    if(quiz.wrongPick==="__tiles__") out += '<p class="feedback" role="status" style="margin-top:12px">Not quite — use Backspace to fix your letters, then tap Check! again.</p>';
+    out += '<div class="tiles">';
+    q.tiles.forEach(function(letter,ti){
+      out += '<button type="button" class="tile font-display" data-action="tap-tile" data-tile="'+ti+'"'+(quiz.usedTiles[ti]?" disabled":"")
+        + ' style="color:'+meta.color+'" aria-label="Letter '+esc(letter)+'">'+esc(letter)+"</button>";
+    });
+    out += '</div><div class="spell-actions">'
+      + '<button type="button" class="backspace-btn" data-action="spell-backspace"'+(quiz.picked.length?"":" disabled")+' aria-label="Backspace: remove the last letter">⌫ Backspace</button>'
+      + '<button type="button" class="check-btn" data-action="spell-check"'+(quiz.picked.length===q.word.length?"":" disabled")+' style="background:'+meta.color+'" aria-label="Check your spelling">'+icon("check",22)+"Check!</button>"
+      + "</div></div>";
+  }
+  return out+"</main>";
+}
+
+/* ---------- My Garden ---------- */
+function choosePlant(id){
+  var chosen = plantById(id);
+  if(plantLocked(chosen)){
+    gardenUI.notice = chosen.name+" is locked — earn "+chosen.unlockStars+" stars to unlock it! You have "+S.totalStars+" stars, so "+(chosen.unlockStars-S.totalStars)+" more to go.";
+    render(); return;
+  }
+  if(S.garden.plantId !== id){ S.garden.plantId = id; S.garden.totalWaterings = 0; }
+  gardenUI.showChooser=false; gardenUI.pendingPlant=null; gardenUI.notice="";
+  save(); render();
+}
+function gardenHTML(){
+  var plantId = S.garden.plantId, plant = plantId ? plantById(plantId) : null;
+  var waterings = S.garden.totalWaterings, stage = plantStage(waterings);
+  var activity = todayActivity(), boost = S.gardenBoost;
+  var daysWatered = {};
+  S.claims.forEach(function(c){ daysWatered[c.date]=true; });
+  var out = '<main class="wrap">' + backHeader("My Garden","#2F7D3B");
+  if(!plant){
+    out += '<section aria-label="Choose a plant"><h2 class="font-display" style="margin:0;font-size:24px;font-weight:700">Choose a plant friend!</h2>'
+      + '<p style="margin:4px 0 0;font-weight:600;color:var(--dim)">Finish a daily task every day to water your plant. It grows through 7 stages — water it every day for a week and it reaches its most beautiful bloom!</p>'
+      + '<div class="chooser-grid">';
+    if(gardenUI.notice) out += '<p role="alert" style="margin:12px 0 0;text-align:center;font-size:14px;font-weight:700;color:#ef4444">'+esc(gardenUI.notice)+"</p>";
+    PLANTS.forEach(function(p){
+      var lockedP = plantLocked(p);
+      out += '<button type="button" class="plant-choice'+(lockedP?" locked-plant":"")+'" data-action="pick-plant" data-id="'+p.id+'" aria-label="'+(lockedP?esc(p.name)+" is locked. Unlock at "+p.unlockStars+" stars. You have "+S.totalStars+" stars.":"Choose "+esc(p.name))+'">'
+        + plantVisual(p,7,false)
+        + '<span class="font-display" style="margin-top:8px;display:block;font-size:16px;font-weight:700;line-height:1.25">'+esc(p.name)+"</span>"
+        + '<span style="margin-top:4px;display:block;font-size:12px;font-weight:600;line-height:1.4;color:var(--dim)">'+esc(p.desc)+"</span>"
+        + (lockedP
+          ? '<span style="margin-top:6px;display:inline-flex;align-items:center;gap:4px;border-radius:999px;background:var(--bg);padding:4px 10px;font-size:12px;font-weight:800;color:var(--dim)">'+icon("lock",13)+p.unlockStars+" ★</span>"
+            + '<span class="unlock-bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(S.totalStars/p.unlockStars*100))+'%"></i></span>'
+            + '<span style="margin-top:4px;display:block;font-size:11px;font-weight:700;color:var(--dim)">Unlock at '+p.unlockStars+" stars · You have "+S.totalStars+" · "+(p.unlockStars-S.totalStars)+" more to go!</span>"
+          : (p.unlockStars ? '<span style="margin-top:6px;display:inline-flex;align-items:center;gap:4px;border-radius:999px;background:#DFF3DC;padding:4px 10px;font-size:12px;font-weight:800;color:#2F7D3B">'+icon("sparkles",13)+"Unlocked!</span>"
+                           : '<span style="margin-top:4px;display:block;font-size:11px;font-weight:700;color:var(--dim)">This is how it looks in full bloom!</span>'))
+        + "</button>";
+    });
+    out += "</div></section>" + collectionHTML() + "</main>" + viewPlantModalHTML();
+    return out;
+  }
+  var available = DAILY_TASKS.filter(function(t){return !t.boostOnly||boost;});
+  var allClaimed = available.every(function(t){return claimedToday(t.id);});
+  var fullyGrown = stage>=7;
+  var waterableTask = fullyGrown ? null : available.filter(function(t){return taskDone(t,activity) && !claimedToday(t.id);})[0];
+  out += '<section style="position:relative" aria-label="Your plant: '+esc(plant.name)+'">'
+    + '<div class="plant-wrap">' + plantVisual(plant,stage,true)
+    + (waterableTask
+      ? '<button type="button" class="water-overlay animate-wiggle" data-action="water" data-task="'+waterableTask.id+'" aria-label="Water '+esc(plant.name)+' now — task finished: '+esc(waterableTask.title)+'">'+icon("droplets",20)+"Water!</button>"
+      : (!fullyGrown && !allClaimed ? '<span class="water-hint">Finish today\'s task, then water me here!</span>' : ""))
+    + "</div>";
+  if(gardenUI.justWatered){
+    out += '<span style="pointer-events:none;position:absolute;left:0;right:0;top:8px;display:flex;justify-content:center;gap:24px" aria-hidden="true">'
+      + '<span class="animate-droplet" style="color:#0ea5e9">'+icon("droplets",30)+'</span>'
+      + '<span class="animate-droplet" style="color:#38bdf8;animation-delay:.25s">'+icon("droplets",24)+'</span>'
+      + '<span class="animate-droplet" style="color:#0ea5e9;animation-delay:.5s">'+icon("droplets",30)+"</span></span>";
+  }
+  out += '<div style="margin-top:12px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div>'
+    + '<h2 class="font-display" style="margin:0;font-size:24px;font-weight:700;color:'+plant.color+'">'+esc(plant.name)+"</h2>"
+    + '<p style="margin:0;font-size:14px;font-weight:700;color:var(--dim)">Watered '+waterings+" time"+(waterings===1?"":"s")+" · "
+    + Object.keys(daysWatered).length+" day"+(Object.keys(daysWatered).length===1?"":"s")+" of watering"
+    + (fullyGrown?" · Fully grown — most beautiful!":" · "+(7-stage)+" stage"+(7-stage===1?"":"s")+" to full bloom")+"</p>"
+    + '<p style="margin:2px 0 0;font-size:14px;font-weight:700;color:'+plant.color+'">'+esc(GROWTH_STAGES[stage-1].note)+"</p></div>"
+    + '<button type="button" data-action="toggle-chooser" aria-expanded="'+gardenUI.showChooser+'" aria-label="Change plant" style="flex-shrink:0;border-radius:999px;background:var(--surface);padding:8px 14px;font-size:14px;font-weight:800;box-shadow:0 1px 3px rgba(90,70,0,.10)">Change plant</button></div>'
+    + '<div class="growth-track" role="list" aria-label="Growth stages">';
+  GROWTH_STAGES.forEach(function(s,i){
+    out += '<span role="listitem" aria-label="Stage '+(i+1)+": "+esc(s.en)+(i+1===stage?" (now)":i+1<stage?" (done)":"")+'" style="background:'
+      + (i+1<=stage?plant.color:"var(--surface)")+";color:"+(i+1<=stage?"#fff":"var(--dim)")+'">'
+      + (i+1<=stage ? (i+1===7?"★":"✓") : (i+1)) + "</span>";
+  });
+  out += '</div><p style="margin:6px 0 0;text-align:center;font-size:12px;font-weight:700;color:var(--dim)">Now: Stage '+stage+" · "+esc(GROWTH_STAGES[stage-1].en)
+    + " — every watering makes it bigger, brighter and shinier, until it blooms!</p>";
+  if(fullyGrown){
+    out += '<div style="margin-top:12px;border-radius:24px;background:#DFF3DC;padding:14px 16px;text-align:center;color:#2F7D3B">'
+      + '<p class="font-display" style="margin:0;font-size:18px;font-weight:700">★ '+esc(plant.name)+" is fully grown — most beautiful! ★</p>"
+      + '<p style="margin:4px 0 0;font-size:14px;font-weight:600">Keep '+esc(plant.short)+" in your garden to look at any time, then grow a new plant friend.</p>"
+      + '<button type="button" data-action="keep-grown-plant" style="margin-top:10px;border-radius:999px;background:#2F7D3B;padding:10px 20px;font-size:16px;font-weight:800;color:#fff">Keep '+esc(plant.short)+" &amp; grow a new plant</button></div>";
+  }
+  out += "</section>";
+
+  if(gardenUI.showChooser){
+    out += '<section class="card" style="margin-top:16px;padding:16px" aria-label="Choose a different plant">'
+      + '<h3 class="font-display" style="margin:0;font-size:18px;font-weight:700">Pick a new plant friend</h3>'
+      + '<p style="margin:0;font-size:14px;font-weight:600;color:var(--dim)">A new plant starts again from a tiny seed (stage 1).</p>';
+    if(gardenUI.pendingPlant){
+      out += '<div style="margin-top:12px;border-radius:16px;background:#fef3c7;padding:12px">'
+        + '<p style="margin:0;font-size:14px;font-weight:800;color:#6d5f2e">Start again with '+esc(plantById(gardenUI.pendingPlant).name)+"? "+esc(plant.name)+" will go back to a seed.</p>"
+        + '<div style="margin-top:8px;display:flex;gap:8px">'
+        + '<button type="button" data-action="confirm-plant" style="flex:1;border-radius:999px;background:#2F7D3B;padding:10px 16px;font-weight:800;color:#fff">Yes, start again</button>'
+        + '<button type="button" data-action="keep-plant" style="flex:1;border-radius:999px;background:var(--surface);padding:10px 16px;font-weight:800;box-shadow:0 1px 3px rgba(90,70,0,.10)">Keep '+esc(plant.name)+"</button></div></div>";
+    } else {
+      out += '<div class="switch-grid">';
+      PLANTS.forEach(function(p){
+        var lockedP2 = plantLocked(p);
+        out += '<button type="button" class="switch-btn" data-action="pick-plant" data-id="'+p.id+'" style="background:'
+          + (p.id===plant.id?"var(--surface);outline:2px solid #2F7D3B":"var(--bg)")+'" aria-label="'
+          + (lockedP2?esc(p.name)+" is locked. Unlock at "+p.unlockStars+" stars.":p.id===plant.id?esc(p.name)+" (your plant now)":"Switch to "+esc(p.name))+'">'
+          + '<span class="art" aria-hidden="true"'+(lockedP2?' style="opacity:.6;filter:saturate(.4)"':"")+">"+plantArt(p,7)+'</span><span class="s">'+esc(p.short)+"</span>"
+          + (lockedP2 ? '<span class="s" style="color:var(--dim)">'+icon("lock",11)+" "+p.unlockStars+" ★</span>" : "")
+          + "</button>";
+      });
+      out += "</div>";
+    }
+    out += "</section>";
+  }
+
+  if(!allClaimed){
+    out += '<div role="alert" style="margin-top:16px;display:flex;align-items:center;gap:12px;border-radius:24px;background:#fbbf24;padding:12px 16px;color:#21374d">'
+      + icon("bell",26) + '<p style="margin:0;font-size:14px;font-weight:800">Don\'t forget today\'s task! '+esc(plant.name)+" needs water to grow.</p></div>";
+  } else {
+    out += '<div style="margin-top:16px;display:flex;align-items:center;gap:12px;border-radius:24px;background:#DFF3DC;padding:12px 16px;color:#2F7D3B">'
+      + icon("check",26) + '<p style="margin:0;font-size:14px;font-weight:800">All of today\'s waterings are done. See you tomorrow!</p></div>';
+  }
+
+  out += '<section class="card" style="margin-top:16px;padding:16px" aria-label="Today\'s daily tasks">'
+    + '<h3 class="font-display" style="margin:0;display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700"><span style="color:#0ea5e9">'+icon("droplets",22)+"</span>Today's Tasks</h3>"
+    + '<p style="margin:2px 0 0;font-size:14px;font-weight:600;color:var(--dim)">'
+    + (boost?"Garden Boost: you have 3 tasks today — water up to 3 times and grow faster!":"Free: 1 task a day. Finish it to water your plant once.")+"</p>"
+    + '<ul class="task-list">';
+  DAILY_TASKS.forEach(function(task){
+    var locked = task.boostOnly && !boost, done = taskDone(task,activity), claimed = claimedToday(task.id);
+    out += '<li class="task"><span class="ic" style="background:'+(claimed?"#2F7D3B":done?"#0ea5e9":"var(--border)")+'" aria-hidden="true">'
+      + icon(locked?"lock":claimed?"check":"droplets",20) + '</span><span class="body">'
+      + '<span class="t font-display">'+esc(task.title)+'</span><span class="s">'
+      + (locked?"Locked — needs Garden Boost":claimed?"Watered! Great job":done?"Done! Tap the Water! button beside your plant.":esc(task.hint))+"</span></span>";
+    if(locked) out += '<button type="button" class="act" data-action="open-parents" style="background:var(--text);color:var(--bg)" aria-label="Ask a parent to unlock the Garden Boost for more daily tasks">Unlock</button>';
+    else if(claimed) out += '<span class="act" style="background:#DFF3DC;color:#2F7D3B">Done ✓</span>';
+    else if(done) out += '<span class="act" style="background:#e0f2fe;color:#0369a1">Water above ↑</span>';
+    else out += '<button type="button" class="act" data-action="go-shelf" style="background:var(--surface);box-shadow:0 1px 3px rgba(90,70,0,.10)" aria-label="Go and do the task: '+esc(task.title)+'">Go!</button>';
+    out += "</li>";
+  });
+  out += "</ul>";
+  if(gardenUI.notice) out += '<p role="alert" style="margin:12px 0 0;text-align:center;font-size:14px;font-weight:700;color:#ef4444">'+esc(gardenUI.notice)+"</p>";
+  out += "</section>";
+
+  if(!boost){
+    out += '<section style="margin-top:16px;border-radius:24px;background:#2F7D3B;padding:16px;color:#fff;box-shadow:0 1px 3px rgba(90,70,0,.10)" aria-label="Garden Boost">'
+      + '<h3 class="font-display" style="margin:0;display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700">'+icon("sparkles",22)+"Garden Boost</h3>"
+      + '<ul style="margin:6px 0 0;padding:0;list-style:none;font-size:15px;font-weight:600;opacity:.95">'
+      + "<li>· 3 daily tasks every day instead of 1</li><li>· Water up to 3 times a day — your plant grows up to 3× faster!</li>"
+      + "<li>· One-time "+GARDEN_PRICE_LABEL+", no subscription</li></ul>"
+      + '<button type="button" data-action="open-parents" style="margin-top:12px;width:100%;border-radius:999px;background:#fff;padding:12px 20px;font-size:16px;font-weight:800;color:#2F7D3B" aria-label="Ask a parent to unlock the Garden Boost">Ask a parent to unlock</button></section>';
+  }
+  out += collectionHTML();
+  return out+"</main>" + viewPlantModalHTML();
+}
+function collectionHTML(){
+  if(!S.collection.length) return "";
+  var out = '<section class="card" style="margin-top:16px;padding:16px" aria-label="My Grown Plants">'
+    + '<h3 class="font-display" style="margin:0;display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700"><span style="color:#2F7D3B">'+icon("leaf",22)+"</span>My Grown Plants</h3>"
+    + '<p style="margin:2px 0 0;font-size:14px;font-weight:600;color:var(--dim)">Your fully grown plants live here forever. Tap one to look at it!</p>'
+    + '<div class="collection-grid">';
+  S.collection.forEach(function(entry,i){
+    var p = plantById(entry.plantId);
+    out += '<button type="button" class="collection-card" data-action="view-grown-plant" data-index="'+i+'" aria-label="Look at '+esc(p.name)+", fully grown on "+formatDate(entry.completedAt)+'">'
+      + '<span class="art" aria-hidden="true" style="display:block">'+plantArt(p,7)+"</span>"
+      + '<span class="font-display" style="display:block;font-size:14px;font-weight:700;line-height:1.25">'+esc(p.short)+"</span>"
+      + '<span style="display:block;font-size:11px;font-weight:700;color:var(--dim)">'+formatDate(entry.completedAt)+"</span></button>";
+  });
+  return out+"</div></section>";
+}
+function viewPlantModalHTML(){
+  if(gardenUI.viewPlant===null || gardenUI.viewPlant===undefined) return "";
+  var entry = S.collection[gardenUI.viewPlant]; if(!entry) return "";
+  var p = plantById(entry.plantId);
+  return '<div class="overlay" role="dialog" aria-modal="true" aria-label="'+esc(p.name)+'"><div class="sheet">'
+    + '<div class="sheet-head"><h2 class="font-display">'+esc(p.name)+"</h2>"
+    + '<button type="button" class="closebtn" data-action="close-view-plant" aria-label="Close">'+icon("x",22)+"</button></div>"
+    + '<p style="margin:0 0 12px;font-weight:700;color:var(--dim)">Fully grown on '+formatDate(entry.completedAt)+" · Full bloom ★</p>"
+    + plantVisual(p,7,true)
+    + '<p style="margin:12px 0 0;font-weight:600;color:var(--dim)">'+esc(p.desc)+"</p>"
+    + "</div></div>";
+}
+
+/* ---------- stickers ---------- */
+function stickerBadge(m,earned){
+  var mega = m.stars===100 || m.stars===200;
+  if(!earned){
+    return '<div class="sticker"><span class="badge locked" aria-hidden="true">'+m.emoji+"</span>"
+      + '<span class="name font-display" style="color:var(--dim)">'+esc(m.name)+"</span>"
+      + '<span class="need" style="color:var(--dim)">'+icon("lock",12)+m.stars+" stars</span></div>";
+  }
+  return '<div class="sticker"><span style="position:relative;display:flex">'
+    + '<span class="badge earned sticker-shine'+(mega?" animate-mega":"")+'" style="background:'+m.gradient+'" role="img" aria-label="'+esc(m.name)+" sticker, earned at "+m.stars+' stars">'+m.emoji+"</span>"
+    + (mega ? '<span class="animate-sparkle" style="position:absolute;right:-8px;top:-8px;font-size:20px" aria-hidden="true">✨</span>'
+            + '<span class="animate-sparkle" style="position:absolute;left:-8px;bottom:0;font-size:18px;animation-delay:.6s" aria-hidden="true">✨</span>' : "")
+    + '</span><span class="name font-display">'+esc(m.name)+"</span>"
+    + '<span class="need" style="color:#d97706">'+icon("sparkles",12)+m.stars+" stars "+(mega?"· Super shiny!":"· Shiny!")+"</span></div>";
+}
+function stickersHTML(){
+  var total = S.totalStars;
+  var earned = MILESTONES.filter(function(m){return total>=m.stars;}).length;
+  var next = null, prevThreshold = 0;
+  MILESTONES.forEach(function(m){ if(total>=m.stars) prevThreshold=m.stars; if(!next&&total<m.stars) next=m; });
+  var pct = next ? Math.round(((total-prevThreshold)/(next.stars-prevThreshold))*100) : 100;
+  var out = '<main class="wrap">' + backHeader("My Stickers","#D98E00")
+    + '<section class="card" style="padding:16px" aria-label="Your star total">'
+    + '<p style="margin:0;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800"><span style="color:#fbbf24">'+icon("star",24,null,true)+"</span>Total stars: "+total+"</p>"
+    + '<p style="margin:4px 0 0;font-size:14px;font-weight:600;color:var(--dim)">Stars come from finishing books AND quizzes — every finish adds its stars here. Every 20 stars earns a shiny sticker, all the way to 200!</p>';
+  if(next){
+    out += '<div class="progress" role="progressbar" aria-valuenow="'+total+'" aria-valuemin="0" aria-valuemax="'+next.stars+'" aria-label="Progress to the '+esc(next.name)+' sticker"><i style="width:'+pct+'%"></i></div>'
+      + '<p style="margin:6px 0 0;font-size:14px;font-weight:800;color:#b45309">'+(next.stars-total)+" more stars to earn the "+next.emoji+" "+esc(next.name)+" sticker!</p>";
+  } else {
+    out += '<p style="margin:8px 0 0;font-size:16px;font-weight:800;color:#d97706">Amazing — you earned ALL 10 stickers!</p>';
+  }
+  out += '<p style="margin:4px 0 0;font-size:14px;font-weight:700;color:var(--dim)">Stickers earned: '+earned+" / 10</p></section>"
+    + '<div class="sticker-grid">'
+    + MILESTONES.map(function(m){return stickerBadge(m,total>=m.stars);}).join("")
+    + '</div><p style="margin:16px 0 0;text-align:center;font-size:14px;font-weight:600;color:var(--dim)">The 100-star and 200-star stickers are super shiny and animated — keep reading to reach them!</p></main>';
+  return out;
+}
+
+/* ---------- report card ---------- */
+function reportHTML(){
+  var progressIds = Object.keys(S.progress);
+  var bookStars = progressIds.reduce(function(s,id){return s+S.progress[id].stars;},0);
+  var total = S.totalStars, history = S.quizHistory;
+  var stickers = MILESTONES.filter(function(m){return total>=m.stars;}).length;
+  var out = '<main class="wrap">' + backHeader("Report Card","#6A4FB5")
+    + '<section class="summary-grid" aria-label="Summary">'
+    + '<div class="card"><p class="n font-display">'+progressIds.length+'<span style="font-size:18px;color:var(--dim)"> / '+BOOKS.length+'</span></p><p class="l">Books finished</p></div>'
+    + '<div class="card"><p class="n font-display"><span style="color:#fbbf24">'+icon("star",26,null,true)+"</span>"+total+'</p><p class="l">Total stars</p></div>'
+    + '<div class="card"><p class="n font-display">'+history.length+'</p><p class="l">Quizzes done</p></div>'
+    + '<div class="card"><p class="n font-display">'+stickers+'<span style="font-size:18px;color:var(--dim)"> / 10</span></p><p class="l">Stickers earned</p></div></section>'
+    + '<p style="margin:8px 0 0;text-align:center;font-size:12px;font-weight:700;color:var(--dim)">Book stars on books: '+bookStars+" · All other stars came from quizzes and re-reading.</p>"
+    + '<section class="report-section" aria-label="Book progress"><h2 class="font-display"><span style="color:#D64541">'+icon("book",22)+"</span>Books</h2>";
+  [1,2,3,4].forEach(function(stage){
+    var meta = STAGE_META[stage];
+    out += '<div class="report-box"><h3 style="background:#FFF3D6;color:'+meta.color+'">Stage '+stage+" · "+esc(meta.name)+"</h3><ul>";
+    BOOKS.filter(function(b){return b.stage===stage;}).forEach(function(book){
+      var p = S.progress[book.id];
+      out += '<li><span style="min-width:0"><span class="bt">'+esc(book.title)+'</span><span class="bs">'
+        + (p ? "Finished "+formatDate(p.finishedAt) : "Not read yet") + "</span></span>"
+        + (p ? starsRow(p.stars,16) : '<span style="font-size:12px;font-weight:800;color:var(--dim)">—</span>') + "</li>";
+    });
+    out += "</ul></div>";
+  });
+  out += '</section><section class="report-section" aria-label="Quiz results"><h2 class="font-display"><span style="color:#f59e0b">'+icon("trophy",22)+"</span>Quiz Results</h2>"
+    + '<div class="report-box"><h3 style="background:#FFF3D6;color:#6d5f2e">Best scores</h3>';
+  var bestRows = [];
+  [1,2,3,4].forEach(function(stage){ ["spelling","listening","story"].forEach(function(kind){
+    var b = quizBest(stage,kind); if(b) bestRows.push({stage:stage,kind:kind,best:b.best,total:b.total});
+  });});
+  if(!bestRows.length){
+    out += '<p style="margin:0;padding:12px 16px;font-size:14px;font-weight:600;color:var(--dim)">No quizzes yet — try Spell It!, Listen &amp; Pick or Story Quiz on the bookshelf.</p>';
+  } else {
+    out += "<ul>" + bestRows.map(function(q){
+      return '<li><span style="font-size:15px;font-weight:800">Stage '+q.stage+" · "+(q.kind==="spelling"?"Spell It!":q.kind==="story"?"Story Quiz":"Listen &amp; Pick")+"</span>"
+        + '<span style="display:flex;align-items:center;gap:8px"><span style="font-size:14px;font-weight:800;color:var(--dim)">'+q.best+"/"+q.total+"</span>"
+        + starsRow(quizStarsFor(q.best,q.total),16)+"</span></li>";
+    }).join("") + "</ul>";
+  }
+  out += "</div>";
+  if(history.length){
+    out += '<div class="report-box"><h3 style="background:#FFF3D6;color:#6d5f2e">Recent quizzes</h3><ul>'
+      + history.slice(0,10).map(function(h){
+          return '<li><span style="font-size:15px;font-weight:700">Stage '+h.stage+" · "+(h.kind==="spelling"?"Spell It!":h.kind==="story"?"Story Quiz":"Listen &amp; Pick")
+            + '<span class="bs">'+formatDate(h.createdAt)+(isToday(h.createdAt)?" · Today":"")+"</span></span>"
+            + '<span style="display:flex;align-items:center;gap:8px"><span style="font-size:14px;font-weight:800;color:var(--dim)">'+h.score+"/"+h.total+"</span>"
+            + starsRow(h.stars,16)+"</span></li>";
+        }).join("") + "</ul></div>";
+  }
+  out += '</section><section class="card" style="margin-top:20px;padding:16px" aria-label="What the stars mean">'
+    + '<h2 class="font-display" style="margin:0;font-size:18px;font-weight:700">What do the stars mean?</h2>'
+    + '<div style="margin-top:8px">'+starMeanings()+"</div></section></main>";
+  return out;
+}
+
+/* ---------- Parents (maths gate + Apple In-App Purchases) ---------- */
+function makeGateQuestion(){
+  var a = 3+Math.floor(Math.random()*7), b = 2+Math.floor(Math.random()*6);
+  var times = Math.random()>0.5, answer = times ? a*b : a+b;
+  var options = [answer,answer+2,answer-1].filter(function(v,i,arr){return arr.indexOf(v)===i;});
+  while(options.length<3) options.push(answer+options.length+3);
+  return {text:(times?a+" × "+b+" = ?":a+" + "+b+" = ?"),answer:answer,options:shuffle(options)};
+}
+function openParents(){
+  parents = {passed:false,gate:makeGateQuestion(),gateError:false,confirmReset:false};
+  modal = "parents"; render();
+}
+function parentsModalHTML(){
+  var out = '<div class="overlay" role="dialog" aria-modal="true" aria-label="Parents"><div class="sheet">'
+    + '<div class="sheet-head" style="margin-bottom:16px"><h2 class="font-display">Parents</h2>'
+    + '<button type="button" class="closebtn" data-action="close-modal" aria-label="Close the Parents section">'+icon("x",22)+"</button></div>";
+  if(!parents.passed){
+    out += '<p style="margin:0;font-weight:700;color:var(--dim)">Please answer this maths question to open the Parents area — it keeps little fingers from buying by mistake.</p>'
+      + '<p class="gate-q font-display">'+esc(parents.gate.text)+'</p><div class="gate-opts">'
+      + parents.gate.options.map(function(o){
+          return '<button type="button" data-action="gate-answer" data-value="'+o+'" aria-label="Answer '+o+'">'+o+"</button>";
+        }).join("") + "</div>";
+    if(parents.gateError) out += '<p role="alert" style="margin:12px 0 0;text-align:center;font-weight:700;color:#ef4444">Not quite — here is another one to try.</p>';
+    return out+"</div></div>";
+  }
+  if(iapNotice) out += '<p role="status" style="margin:0 0 12px;font-weight:700;color:var(--dim)">'+esc(iapNotice)+"</p>";
+  if(S.unlocked){
+    out += '<div class="parent-box"><p style="margin:0;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:#16a34a">'+icon("check",24)+"All content is unlocked</p>"
+      + '<p style="margin:4px 0 0;font-size:14px;font-weight:600;color:var(--dim)">All picture storybooks and every quiz for Stages 1–4 are open.</p></div>';
+  } else {
+    out += '<div class="parent-box"><h3 class="font-display">Unlock All Content</h3><ul>'
+      + "<li>· All Stage 2–4 picture storybooks, including longer classic tales, with read-aloud</li>"
+      + "<li>· All spelling, listening and story quizzes</li><li>· One-time payment — no subscription, no ads</li></ul>"
+      + '<p class="price">'+PRICE_LABEL+' <small>One-time</small></p>'
+      + '<button type="button" class="unlock-btn" data-action="buy-unlock" '+(iapBusy?"disabled ":"")+'style="background:var(--accent);color:#fff">'+icon("lock",20)+(iapBusy?"Processing…":"Unlock now — "+PRICE_LABEL)+"</button>"
+      + '<p class="note">Payment is charged to your Apple ID through Apple In-App Purchase.</p></div>';
+  }
+  if(S.gardenBoost){
+    out += '<div class="parent-box"><p style="margin:0;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:#16a34a">'+icon("check",24)+"Garden Boost is on</p>"
+      + '<p style="margin:4px 0 0;font-size:14px;font-weight:600;color:var(--dim)">3 tasks every day, up to 3 waterings a day, and the plant grows up to 3× faster.</p></div>';
+  } else {
+    out += '<div class="parent-box"><h3 class="font-display">Garden Boost</h3><ul>'
+      + "<li>· Daily tasks go from 1 to up to 3 a day</li>"
+      + "<li>· Water up to 3 times a day — the plant grows faster and can bloom in about 2–3 days</li>"
+      + "<li>· One-time payment — no subscription</li></ul>"
+      + '<p class="price">'+GARDEN_PRICE_LABEL+' <small>One-time add-on</small></p>'
+      + '<button type="button" class="unlock-btn" data-action="buy-boost" '+(iapBusy?"disabled ":"")+'style="background:#2F7D3B;color:#fff">'+icon("sprout",20)+(iapBusy?"Processing…":"Add Garden Boost — "+GARDEN_PRICE_LABEL)+"</button>"
+      + '<p class="note">Payment is charged to your Apple ID through Apple In-App Purchase.</p></div>';
+  }
+  out += '<div class="parent-box"><h3 class="font-display">Restore Purchases</h3>'
+    + '<p style="margin:4px 0 12px;font-size:14px;font-weight:600;color:var(--dim)">Already bought Unlock All Content or Garden Boost with this Apple ID? Restore them here.</p>'
+    + '<button type="button" class="unlock-btn" data-action="restore-purchases" '+(iapBusy?"disabled ":"")+'style="background:var(--text);color:var(--bg)">'+(iapBusy?"Processing…":"Restore Purchases")+"</button></div>";
+  var gardenPlant = S.garden.plantId ? plantById(S.garden.plantId) : null;
+  out += '<div class="parent-box"><h3 class="font-display">Your child\'s progress</h3><ul>'
+    + "<li>· Books finished: "+Object.keys(S.progress).length+" / "+BOOKS.length+"</li>"
+    + "<li>· Total stars (books + quizzes): "+S.totalStars+" · Stickers earned: "
+    + MILESTONES.filter(function(m){return S.totalStars>=m.stars;}).length+" / 10</li>"
+    + "<li>· Plant: "+(gardenPlant ? esc(gardenPlant.name)+" · Growth stage "+plantStage(S.garden.totalWaterings)+"/7 · Watered "+S.garden.totalWaterings+" times" : "No plant chosen yet")+"</li>";
+  [1,2,3,4].forEach(function(stage){ ["spelling","listening","story"].forEach(function(kind){
+    var b = quizBest(stage,kind);
+    if(b) out += "<li>· Stage "+stage+" "+kind+" best score: "+b.best+"/"+b.total+"</li>";
+  });});
+  out += '</ul><p class="note">The full report card is on the bookshelf, under Report Card.</p>';
+  if(parents.confirmReset){
+    out += '<div style="margin-top:12px;display:flex;gap:8px">'
+      + '<button type="button" data-action="reset-progress" style="flex:1;border-radius:999px;background:#ef4444;padding:10px 16px;font-weight:800;color:#fff">Yes, clear it</button>'
+      + '<button type="button" data-action="cancel-reset" style="flex:1;border-radius:999px;background:var(--bg);padding:10px 16px;font-weight:800">Cancel</button></div>';
+  } else {
+    out += '<button type="button" data-action="ask-reset" style="margin-top:12px;border-radius:999px;background:var(--bg);padding:10px 16px;font-size:14px;font-weight:800;color:#ef4444">Clear all progress</button>';
+  }
+  return out+"</div></div></div>";
+}
+
+/* ---------- actions ---------- */
+document.getElementById("app").addEventListener("click",function(ev){
+  var el = ev.target.closest("[data-action]");
+  if(!el || el.disabled) return;
+  var action = el.getAttribute("data-action");
+  if(action==="go-shelf"){ reader=null; quiz=null; go("shelf"); }
+  else if(action==="go-garden") go("garden");
+  else if(action==="go-stickers") go("stickers");
+  else if(action==="go-report") go("report");
+  else if(action==="open-stars"){ modal="stars"; render(); }
+  else if(action==="open-parents") openParents();
+  else if(action==="close-modal"){ modal=null; render(); }
+  else if(action==="locked") openParents();
+  else if(action==="open-book") openBook(el.getAttribute("data-id"));
+  else if(action==="open-quiz") openQuiz(parseInt(el.getAttribute("data-stage"),10),el.getAttribute("data-kind"));
+  else if(action==="listen"){
+    reader.autoPlay=false; reader.heard[reader.page]=true;
+    playAudio(pageAudio(reader.book,reader.page)); render();
+  }
+  else if(action==="toggle-auto"){
+    if(reader.autoPlay){ reader.autoPlay=false; stopAudio(); render(); }
+    else { stopAudio(); reader.autoPlay=true; render(); autoPlayCurrent(); }
+  }
+  else if(action==="goto-page"){ reader.autoPlay=false; stopAudio(); reader.page=parseInt(el.getAttribute("data-page"),10); render(); }
+  else if(action==="prev-page"){ reader.autoPlay=false; stopAudio(); reader.page=Math.max(0,reader.page-1); render(); }
+  else if(action==="next-page"){ reader.autoPlay=false; stopAudio(); reader.page=Math.min(reader.book.pages.length-1,reader.page+1); render(); }
+  else if(action==="finish-book") finishBook();
+  else if(action==="read-again"){
+    reader.finished=false; reader.heard={}; reader.saved=false; reader.autoPlay=false; reader.page=0;
+    stopAudio(); render(); window.scrollTo(0,0);
+  }
+  else if(action==="quiz-listen"){ var q=quiz.questions[quiz.index]; if(q) playAudio(quiz.kind==="story" ? "assets/audio/"+q.audio : wordAudio(q.word)); }
+  else if(action==="quiz-again") openQuiz(quiz.stage,quiz.kind);
+  else if(action==="pick-option"){
+    if(quiz.solved) return;
+    var qq = quiz.questions[quiz.index], option = el.getAttribute("data-word");
+    if(option===qq.word) quizSolve();
+    else { quiz.attempts++; quiz.wrongPick=option; render();
+           setTimeout(function(){ if(quiz){quiz.wrongPick=null; if(view.kind==="quiz") render();} },450); }
+  }
+  else if(action==="tap-tile"){
+    if(quiz.solved) return;
+    var ti = parseInt(el.getAttribute("data-tile"),10), q2 = quiz.questions[quiz.index];
+    if(quiz.usedTiles[ti]) return;
+    if(quiz.picked.length>=q2.word.length) return;
+    quiz.picked.push(q2.tiles[ti]); quiz.pickedTiles.push(ti); quiz.usedTiles[ti]=true;
+    quiz.wrongPick=null;
+    render();
+  }
+  else if(action==="tap-slot"){
+    if(quiz.solved) return;
+    var si = parseInt(el.getAttribute("data-slot"),10), q3 = quiz.questions[quiz.index];
+    var letter = quiz.picked[si]; if(letter===undefined) return;
+    var tileIdx = quiz.pickedTiles[si];
+    if(tileIdx!==undefined) delete quiz.usedTiles[tileIdx];
+    quiz.picked.splice(si,1); quiz.pickedTiles.splice(si,1); quiz.wrongPick=null; render();
+  }
+  else if(action==="spell-backspace"){
+    if(quiz.solved || !quiz.picked.length) return;
+    quiz.picked.pop();
+    var lastTile = quiz.pickedTiles.pop();
+    if(lastTile!==undefined) delete quiz.usedTiles[lastTile];
+    quiz.wrongPick=null; render();
+  }
+  else if(action==="spell-check"){
+    if(quiz.solved) return;
+    var q4 = quiz.questions[quiz.index];
+    if(quiz.picked.length!==q4.word.length) return;
+    if(quiz.picked.join("")===q4.word) quizSolve();
+    else { quiz.attempts++; quiz.wrongPick="__tiles__"; render(); }
+  }
+  else if(action==="keep-grown-plant"){
+    if(!S.garden.plantId) return;
+    S.collection.push({plantId:S.garden.plantId,completedAt:new Date().toISOString()});
+    S.garden.plantId=null; S.garden.totalWaterings=0;
+    gardenUI.showChooser=false; gardenUI.pendingPlant=null; gardenUI.notice="";
+    save(); render(); window.scrollTo(0,0);
+  }
+  else if(action==="view-grown-plant"){ gardenUI.viewPlant=parseInt(el.getAttribute("data-index"),10); render(); }
+  else if(action==="close-view-plant"){ gardenUI.viewPlant=null; render(); }
+  else if(action==="pick-plant"){
+    var pid = el.getAttribute("data-id");
+    if(plantLocked(plantById(pid))){ choosePlant(pid); return; }
+    if(S.garden.plantId && S.garden.plantId!==pid && S.garden.totalWaterings>0){
+      gardenUI.pendingPlant=pid; gardenUI.showChooser=true; render();
+    } else choosePlant(pid);
+  }
+  else if(action==="confirm-plant"){ if(gardenUI.pendingPlant) choosePlant(gardenUI.pendingPlant); }
+  else if(action==="keep-plant"){ gardenUI.pendingPlant=null; render(); }
+  else if(action==="toggle-chooser"){ gardenUI.showChooser=!gardenUI.showChooser; render(); }
+  else if(action==="water"){
+    var taskId = el.getAttribute("data-task");
+    if(!S.garden.plantId){ gardenUI.notice="Choose a plant first, then water it!"; render(); return; }
+    if(taskId!=="task-read" && !S.gardenBoost){ gardenUI.notice="This extra task needs the Garden Boost."; render(); return; }
+    if(claimedToday(taskId)){ gardenUI.notice="You already watered for this task today."; render(); return; }
+    S.claims.push({date:todayKey(),taskId:taskId});
+    S.garden.totalWaterings += 1;
+    save();
+    gardenUI.justWatered=true; gardenUI.notice="";
+    render();
+    setTimeout(function(){ gardenUI.justWatered=false; if(view.kind==="garden") render(); },2500);
+  }
+  else if(action==="gate-answer"){
+    if(parseInt(el.getAttribute("data-value"),10)===parents.gate.answer){ parents.passed=true; parents.gateError=false; }
+    else { parents.gateError=true; parents.gate=makeGateQuestion(); }
+    render();
+  }
+  else if(action==="buy-unlock"){ if(!iapBusy){ iapBusy=true; iapNotice=""; render(); iapSend("buy", IAP_UNLOCK_ID); } }
+  else if(action==="buy-boost"){ if(!iapBusy){ iapBusy=true; iapNotice=""; render(); iapSend("buy", IAP_BOOST_ID); } }
+  else if(action==="restore-purchases"){ if(!iapBusy){ iapBusy=true; iapNotice=""; render(); iapSend("restore"); } }
+  else if(action==="ask-reset"){ parents.confirmReset=true; render(); }
+  else if(action==="cancel-reset"){ parents.confirmReset=false; render(); }
+  else if(action==="reset-progress"){
+    var keepUnlocked=S.unlocked, keepBoost=S.gardenBoost;
+    S = defaultState(); S.unlocked=keepUnlocked; S.gardenBoost=keepBoost;
+    save(); parents.confirmReset=false; render();
+  }
+});
+
+render();
+/* Ask native StoreKit for prices + verified entitlements on launch. */
+if(iapBridge()) iapSend("load");
+</script>
+</body>
+</html>
